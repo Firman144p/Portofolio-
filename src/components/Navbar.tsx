@@ -91,11 +91,11 @@ export function Navbar({ introRevealed = true }: NavbarProps) {
             className="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-primary)]"
           >
             <img
-              src="/favicon-96x96.png"
+              src="/logo.png"
               alt=""
-              width={28}
-              height={28}
-              className="w-7 h-7 rounded-lg object-cover border border-[var(--border-hairline)] bg-black shrink-0"
+              width={32}
+              height={32}
+              className="w-8 h-8 object-contain shrink-0 drop-shadow-[0_1px_2px_rgba(9,9,11,0.35)] dark:drop-shadow-none"
               aria-hidden="true"
             />
             <span>

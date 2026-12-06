@@ -207,17 +207,17 @@ export function IntroCurtain({ onRevealStart, onComplete }: IntroCurtainProps) {
               />
             </motion.svg>
 
-            {/* User's Signature Brand Icon */}
+            {/* User's Signature Brand Logo (borderless transparent) */}
             <motion.div
               initial={{ scale: 0.72, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
-              className="absolute w-20 h-20 md:w-22 md:h-22 rounded-2xl overflow-hidden border border-white/20 bg-black shadow-2xl shadow-blue-500/25"
+              className="absolute w-20 h-20 md:w-22 md:h-22 flex items-center justify-center"
             >
               <img
-                src="/favicon-192x192.png"
-                alt={`${SITE_IDENTITY.brand} Icon`}
-                className="w-full h-full object-cover"
+                src="/logo.png"
+                alt={`${SITE_IDENTITY.brand} Logo`}
+                className="w-full h-full object-contain drop-shadow-[0_4px_20px_rgba(59,130,246,0.35)]"
               />
             </motion.div>
           </div>

@@ -449,11 +449,11 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
             <span className="inline-flex items-center gap-2.5 font-display font-bold text-base text-[var(--text-primary)]">
               <img
-                src="/favicon-96x96.png"
+                src="/logo.png"
                 alt=""
-                width={24}
-                height={24}
-                className="w-6 h-6 rounded-md object-cover border border-[var(--border-hairline)] bg-black shrink-0"
+                width={28}
+                height={28}
+                className="w-7 h-7 object-contain shrink-0 drop-shadow-[0_1px_2px_rgba(9,9,11,0.35)] dark:drop-shadow-none"
                 aria-hidden="true"
               />
               <span>
