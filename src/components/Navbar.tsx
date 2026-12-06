@@ -15,7 +15,11 @@ const MOBILE_LINKS = [{ label: 'Home', href: '#home' }, ...NAV_ITEMS];
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-export function Navbar() {
+interface NavbarProps {
+  introRevealed?: boolean;
+}
+
+export function Navbar({ introRevealed = true }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
@@ -69,7 +73,10 @@ export function Navbar() {
 
   return (
     <>
-      <header
+      <motion.header
+        initial={prefersReducedMotion ? false : { opacity: 0, y: -14 }}
+        animate={introRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: -14 }}
+        transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: EASE_OUT_EXPO }}
         className={`fixed top-0 inset-x-0 z-40 transition-colors duration-200 ${
           scrolled || mobileOpen
             ? 'bg-[var(--surface-canvas)]/92 backdrop-blur-md border-b border-[var(--border-hairline)]'
@@ -77,14 +84,24 @@ export function Navbar() {
         }`}
       >
         <div className="max-w-[1200px] mx-auto px-6 h-14 md:h-16 flex items-center justify-between gap-8">
-          {/* Zone 1: Brand Wordmark */}
+          {/* Zone 1: Brand Emblem + Wordmark */}
           <a
             href="#home"
             onClick={() => setMobileOpen(false)}
-            className="font-display text-lg font-bold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-primary)]"
+            className="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-primary)]"
           >
-            {SITE_IDENTITY.brand}
-            <span className="text-[var(--accent-primary)]">.</span>
+            <img
+              src="/favicon-96x96.png"
+              alt=""
+              width={28}
+              height={28}
+              className="w-7 h-7 rounded-lg object-cover border border-[var(--border-hairline)] bg-black shrink-0"
+              aria-hidden="true"
+            />
+            <span>
+              {SITE_IDENTITY.brand}
+              <span className="text-[var(--accent-primary)]">.</span>
+            </span>
           </a>
 
           {/* Zone 2: Primary Navigation Links */}
@@ -149,7 +166,7 @@ export function Navbar() {
             </button>
           </div>
         </div>
-      </header>
+      </motion.header>
 
       {/* Animated Mobile Navigation Drawer */}
       <AnimatePresence>

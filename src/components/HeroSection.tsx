@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Moon, Sun } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { HERO_STATS, PROJECTS, SERVICES, SITE_IDENTITY } from '../data/portfolioData';
 import { ProjectArtwork } from './ProjectArtwork';
 import { RevealItem, RevealStaggerGroup } from './RevealSection';
@@ -9,9 +9,16 @@ interface HeroSectionProps {
   isDark: boolean;
   onToggleTheme: () => void;
   onOpenProject: (id: number) => void;
+  introRevealed?: boolean;
 }
 
-export function HeroSection({ isDark, onToggleTheme, onOpenProject }: HeroSectionProps) {
+export function HeroSection({
+  isDark,
+  onToggleTheme,
+  onOpenProject,
+  introRevealed = true,
+}: HeroSectionProps) {
+  const prefersReducedMotion = useReducedMotion();
   const [roleIndex, setRoleIndex] = useState(0);
   const [showcaseIndex, setShowcaseIndex] = useState(0);
 
@@ -47,9 +54,9 @@ export function HeroSection({ isDark, onToggleTheme, onOpenProject }: HeroSectio
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* Left column: Monumental Editorial Typography */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+            animate={introRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6 flex flex-col justify-between gap-8"
           >
             <div className="space-y-6">
@@ -151,9 +158,17 @@ export function HeroSection({ isDark, onToggleTheme, onOpenProject }: HeroSectio
 
           {/* Right column: Interactive Live Showcase Stage */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 28, scale: 0.98 }}
+            animate={
+              introRevealed
+                ? { opacity: 1, y: 0, scale: 1 }
+                : { opacity: 0, y: 28, scale: 0.98 }
+            }
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.65,
+              delay: prefersReducedMotion ? 0 : 0.12,
+              ease: [0.16, 1, 0.3, 1],
+            }}
             className="lg:col-span-6 flex"
           >
             <div className="w-full rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-elevated)] overflow-hidden flex flex-col justify-between shadow-xl shadow-black/5 dark:shadow-black/30">

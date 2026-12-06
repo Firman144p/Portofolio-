@@ -447,9 +447,19 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
         <RevealSection yOffset={12}>
           <div className="max-w-[1200px] mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
-            <span className="font-display font-bold text-base text-[var(--text-primary)]">
-              {SITE_IDENTITY.brand}
-              <span className="text-[var(--accent-primary)]">.</span>
+            <span className="inline-flex items-center gap-2.5 font-display font-bold text-base text-[var(--text-primary)]">
+              <img
+                src="/favicon-96x96.png"
+                alt=""
+                width={24}
+                height={24}
+                className="w-6 h-6 rounded-md object-cover border border-[var(--border-hairline)] bg-black shrink-0"
+                aria-hidden="true"
+              />
+              <span>
+                {SITE_IDENTITY.brand}
+                <span className="text-[var(--accent-primary)]">.</span>
+              </span>
             </span>
             <span className="hidden sm:inline text-[var(--text-muted)]" aria-hidden="true">
               ·

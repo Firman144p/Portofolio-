@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { HeroSection } from './components/HeroSection';
@@ -13,6 +13,7 @@ import { TestimonialsContactFooter } from './components/TestimonialsContactFoote
 import { SectionSeparator } from './components/SectionSeparator';
 import { SocialSidebar } from './components/SocialSidebar';
 import { BackToTopButton } from './components/BackToTopButton';
+import { IntroCurtain } from './components/IntroCurtain';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { PROJECTS, ProjectItem } from './data/portfolioData';
 
@@ -37,6 +38,16 @@ export default function App() {
   const [isDark, setIsDark] = useState<boolean>(readStoredTheme);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [preselectedService, setPreselectedService] = useState<string>('');
+  const [introRevealed, setIntroRevealed] = useState<boolean>(false);
+  const [introComplete, setIntroComplete] = useState<boolean>(false);
+
+  const handleRevealStart = useCallback(() => {
+    setIntroRevealed(true);
+  }, []);
+
+  const handleIntroComplete = useCallback(() => {
+    setIntroComplete(true);
+  }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
@@ -73,14 +84,21 @@ export default function App() {
   return (
     <ErrorBoundary>
       <div className="min-h-screen bg-[var(--surface-canvas)] text-[var(--text-primary)]">
+        {!introComplete && (
+          <IntroCurtain
+            onRevealStart={handleRevealStart}
+            onComplete={handleIntroComplete}
+          />
+        )}
         <ScrollProgressBar />
-        <Navbar />
+        <Navbar introRevealed={introRevealed} />
         <SocialSidebar />
         <main>
           <HeroSection
             isDark={isDark}
             onToggleTheme={() => setIsDark((prev) => !prev)}
             onOpenProject={handleOpenProjectById}
+            introRevealed={introRevealed}
           />
           <SectionSeparator variant="accent" />
           <AboutServicesTech onSelectServiceInquiry={setPreselectedService} />
