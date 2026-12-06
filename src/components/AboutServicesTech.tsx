@@ -1,0 +1,284 @@
+import React, { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+  ABOUT_CONTENT,
+  SERVICES,
+  SKILLS,
+  TECH_STACK,
+} from '../data/portfolioData';
+import { ServiceBlueprintVisual, TechGlyph } from './ProjectArtwork';
+import { RevealItem, RevealSection, RevealStaggerGroup } from './RevealSection';
+import { SectionSeparator } from './SectionSeparator';
+
+const SKILL_NOTES: Record<string, string> = {
+  'HTML & CSS': 'Semantic markup, Fluid Grid & Flexbox architecture, WCAG AA accessibility, dan animasi 60fps.',
+  JavaScript: 'Interaksi DOM responsif, state management modular, validasi formulir, dan performa tinggi.',
+  'React.js': 'Arsitektur komponen reusable, hooks terstruktur, dan antarmuka aplikasi web modern.',
+  'UI/UX Design': 'Hierarki visual yang jelas, user flow berorientasi konversi, dan design system konsisten.',
+};
+
+interface AboutServicesTechProps {
+  onSelectServiceInquiry?: (serviceTitle: string) => void;
+}
+
+export function AboutServicesTech({ onSelectServiceInquiry }: AboutServicesTechProps) {
+  const [activeSkill, setActiveSkill] = useState<string>(SKILLS[0].name);
+  const [activeServiceIdx, setActiveServiceIdx] = useState<number>(0);
+
+  const selectedService = SERVICES[activeServiceIdx];
+
+  return (
+    <>
+      {/* 01. About Me */}
+      <section id="about" className="py-20 md:py-28">
+        <div className="max-w-[1200px] mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <RevealSection className="lg:col-span-5 lg:sticky lg:top-24 space-y-5">
+              <p className="font-mono-tabular text-xs font-medium tracking-wide text-[var(--accent-primary)]">
+                01. About Me
+              </p>
+              <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-[var(--text-primary)] text-balance">
+                {ABOUT_CONTENT.title}
+              </h2>
+              <p className="text-base text-[var(--text-secondary)] leading-relaxed">
+                {ABOUT_CONTENT.subtitle}
+              </p>
+
+              <blockquote className="mt-6 p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-elevated)] space-y-3">
+                <span className="font-serif-editorial text-3xl leading-none text-[var(--accent-primary)] block" aria-hidden="true">
+                  “
+                </span>
+                <p className="font-serif-editorial text-lg text-[var(--text-primary)] leading-relaxed">
+                  {ABOUT_CONTENT.quote}
+                </p>
+              </blockquote>
+            </RevealSection>
+
+            <RevealSection delay={0.08} className="lg:col-span-7 space-y-10">
+              <div className="space-y-5 text-[var(--text-secondary)] text-base md:text-[17px] leading-relaxed max-w-[65ch]">
+                {ABOUT_CONTENT.paragraphs.map((paragraph, index) => (
+                  <p key={index}>{paragraph}</p>
+                ))}
+              </div>
+
+              {/* Interactive Skill Matrix */}
+              <div className="pt-8 border-t border-[var(--border-hairline)] space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">
+                    Core Competencies
+                  </h3>
+                  <span className="text-xs text-[var(--text-muted)]">
+                    Pilih keahlian untuk melihat fokus implementasi
+                  </span>
+                </div>
+
+                <RevealStaggerGroup staggerDelay={0.07} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {SKILLS.map((skill) => {
+                    const isSelected = activeSkill === skill.name;
+                    return (
+                      <RevealItem key={skill.name}>
+                        <button
+                          type="button"
+                          onClick={() => setActiveSkill(skill.name)}
+                          onMouseEnter={() => setActiveSkill(skill.name)}
+                          className={`w-full text-left p-4 rounded-xl border transition-all duration-150 cursor-pointer ${
+                            isSelected
+                              ? 'border-[var(--accent-primary)] bg-[var(--surface-elevated)]'
+                              : 'border-[var(--border-hairline)] bg-[var(--surface-elevated)]/60 hover:border-[var(--text-muted)]'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between text-sm mb-2.5">
+                            <span className="font-semibold text-[var(--text-primary)]">{skill.name}</span>
+                            <span className="font-mono-tabular text-xs font-medium text-[var(--accent-primary)]">
+                              {skill.level}%
+                            </span>
+                          </div>
+                          <div className="h-1.5 w-full rounded-full bg-[var(--surface-subtle)] overflow-hidden">
+                            <motion.div
+                              initial={{ width: 0 }}
+                              whileInView={{ width: `${skill.level}%` }}
+                              viewport={{ once: true, amount: 0.2 }}
+                              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                              className="h-full rounded-full bg-[var(--accent-primary)]"
+                            />
+                          </div>
+                        </button>
+                      </RevealItem>
+                    );
+                  })}
+                </RevealStaggerGroup>
+
+                <div className="p-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/60 text-sm text-[var(--text-secondary)]">
+                  <span className="font-semibold text-[var(--text-primary)]">{activeSkill}: </span>
+                  {SKILL_NOTES[activeSkill]}
+                </div>
+              </div>
+            </RevealSection>
+          </div>
+        </div>
+      </section>
+
+      <SectionSeparator variant="neutral" />
+
+      {/* 02. Services — Interactive Blueprint Stage */}
+      <section
+        id="services"
+        className="py-20 md:py-28 bg-[var(--surface-elevated)]"
+      >
+        <div className="max-w-[1200px] mx-auto px-6">
+          <RevealSection className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <div className="space-y-3 max-w-2xl">
+              <p className="font-mono-tabular text-xs font-medium tracking-wide text-[var(--accent-primary)]">
+                02. Services
+              </p>
+              <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-[var(--text-primary)] text-balance">
+                Apa yang Saya Tawarkan
+              </h2>
+            </div>
+            <p className="text-sm md:text-base text-[var(--text-secondary)] max-w-md">
+              Layanan lengkap untuk kebutuhan digital bisnis kamu.
+            </p>
+          </RevealSection>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            {/* Left column: Interactive Service Index */}
+            <RevealStaggerGroup
+              staggerDelay={0.06}
+              className="lg:col-span-6 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]"
+            >
+              {SERVICES.map((service, idx) => {
+                const isActive = idx === activeServiceIdx;
+                return (
+                  <RevealItem key={service.index}>
+                    <button
+                      type="button"
+                      onClick={() => setActiveServiceIdx(idx)}
+                      onMouseEnter={() => setActiveServiceIdx(idx)}
+                      className="w-full text-left py-4 sm:py-5 px-3 flex items-center justify-between gap-4 transition-colors duration-150 cursor-pointer group"
+                    >
+                      <div className="flex items-baseline gap-4 min-w-0">
+                        <span
+                          className={`font-mono-tabular text-xs shrink-0 transition-colors ${
+                            isActive ? 'text-[var(--accent-primary)] font-semibold' : 'text-[var(--text-muted)]'
+                          }`}
+                        >
+                          {service.index}
+                        </span>
+                        <div className="min-w-0">
+                          <div
+                            className={`font-display text-lg sm:text-xl font-bold transition-colors ${
+                              isActive
+                                ? 'text-[var(--text-primary)]'
+                                : 'text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]'
+                            }`}
+                          >
+                            {service.title}
+                          </div>
+                          <div className="text-xs text-[var(--text-muted)] mt-0.5">
+                            {service.specialty}
+                          </div>
+                        </div>
+                      </div>
+
+                      <ArrowRight
+                        className={`w-4 h-4 shrink-0 transition-transform duration-150 ${
+                          isActive
+                            ? 'text-[var(--accent-primary)] translate-x-0.5'
+                            : 'text-[var(--text-muted)] opacity-40 group-hover:opacity-100'
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </RevealItem>
+                );
+              })}
+            </RevealStaggerGroup>
+
+            {/* Right column: Interactive Service Blueprint Stage */}
+            <RevealSection delay={0.12} className="lg:col-span-6 lg:sticky lg:top-24">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={selectedService.index}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                  className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-canvas)] p-6 sm:p-8 space-y-6"
+                >
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="font-mono-tabular text-xs font-medium text-[var(--accent-primary)]">
+                      {selectedService.index} · {selectedService.specialty}
+                    </span>
+                  </div>
+
+                  <div className="space-y-3">
+                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
+                      {selectedService.title}
+                    </h3>
+                    <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+                      {selectedService.description}
+                    </p>
+                  </div>
+
+                  <ServiceBlueprintVisual index={selectedService.index} />
+
+                  <div className="pt-2">
+                    <a
+                      href="#contact"
+                      onClick={() => onSelectServiceInquiry?.(selectedService.title)}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-semibold bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] text-[var(--accent-contrast)] transition-colors duration-150"
+                    >
+                      Konsultasi {selectedService.title}
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </RevealSection>
+          </div>
+        </div>
+      </section>
+
+      <SectionSeparator variant="neutral" />
+
+      {/* 03. Tech Stack */}
+      <section id="techstack" className="py-16 md:py-24">
+        <div className="max-w-[1200px] mx-auto px-6">
+          <RevealSection className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="space-y-2">
+              <p className="font-mono-tabular text-xs font-medium tracking-wide text-[var(--accent-primary)]">
+                03. Tech Stack
+              </p>
+              <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+                Tools &amp; Teknologi
+              </h2>
+            </div>
+            <p className="text-sm md:text-base text-[var(--text-secondary)] max-w-md">
+              Teknologi yang saya gunakan untuk membangun produk digital berkualitas tinggi.
+            </p>
+          </RevealSection>
+
+          <RevealStaggerGroup
+            staggerDelay={0.05}
+            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3"
+          >
+            {TECH_STACK.map((tech) => (
+              <RevealItem key={tech.name}>
+                <div className="h-full group p-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-elevated)] hover:border-[var(--accent-primary)] transition-colors duration-150 flex flex-col justify-between gap-4">
+                  <div className="transition-transform duration-200 group-hover:scale-105 origin-left">
+                    <TechGlyph name={tech.name} />
+                  </div>
+                  <div>
+                    <div className="text-sm font-semibold text-[var(--text-primary)]">{tech.name}</div>
+                    <div className="text-xs text-[var(--text-muted)] mt-0.5">{tech.role}</div>
+                  </div>
+                </div>
+              </RevealItem>
+            ))}
+          </RevealStaggerGroup>
+        </div>
+      </section>
+    </>
+  );
+}
