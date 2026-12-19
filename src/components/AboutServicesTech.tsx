@@ -1,32 +1,33 @@
 import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
-import {
-  ABOUT_CONTENT,
-  SERVICES,
-  SKILLS,
-  TECH_STACK,
-} from '../data/portfolioData';
+import { getPortfolioContent, SKILLS } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 import { ServiceBlueprintVisual, TechGlyph } from './ProjectArtwork';
 import { RevealItem, RevealSection, RevealStaggerGroup } from './RevealSection';
 import { SectionSeparator } from './SectionSeparator';
 
-const SKILL_NOTES: Record<string, string> = {
-  'HTML & CSS': 'Semantic markup, Fluid Grid & Flexbox architecture, WCAG AA accessibility, dan animasi 60fps.',
-  JavaScript: 'Interaksi DOM responsif, state management modular, validasi formulir, dan performa tinggi.',
-  'React.js': 'Arsitektur komponen reusable, hooks terstruktur, dan antarmuka aplikasi web modern.',
-  'UI/UX Design': 'Hierarki visual yang jelas, user flow berorientasi konversi, dan design system konsisten.',
+const SERVICE_INDEX_TO_OPTION_VALUE: Record<string, string> = {
+  '01': 'Web Development',
+  '02': 'UI/UX Design',
+  '03': 'Landing Page',
+  '04': 'Website Bisnis',
+  '05': 'Website Klinik/Medis',
+  '06': 'Lainnya',
 };
 
 interface AboutServicesTechProps {
-  onSelectServiceInquiry?: (serviceTitle: string) => void;
+  onSelectServiceInquiry?: (serviceValue: string) => void;
 }
 
 export function AboutServicesTech({ onSelectServiceInquiry }: AboutServicesTechProps) {
+  const { lang } = useLanguage();
+  const content = getPortfolioContent(lang);
+
   const [activeSkill, setActiveSkill] = useState<string>(SKILLS[0].name);
   const [activeServiceIdx, setActiveServiceIdx] = useState<number>(0);
 
-  const selectedService = SERVICES[activeServiceIdx];
+  const selectedService = content.services[activeServiceIdx];
 
   return (
     <>
@@ -36,13 +37,13 @@ export function AboutServicesTech({ onSelectServiceInquiry }: AboutServicesTechP
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <RevealSection className="lg:col-span-5 lg:sticky lg:top-24 space-y-5">
               <p className="font-mono-tabular text-xs font-medium tracking-wide text-[var(--accent-primary)]">
-                01. About Me
+                {content.aboutSection.eyebrow}
               </p>
               <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-[var(--text-primary)] text-balance">
-                {ABOUT_CONTENT.title}
+                {content.about.title}
               </h2>
               <p className="text-base text-[var(--text-secondary)] leading-relaxed">
-                {ABOUT_CONTENT.subtitle}
+                {content.about.subtitle}
               </p>
 
               <blockquote className="mt-6 p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-elevated)] space-y-3">
@@ -50,14 +51,14 @@ export function AboutServicesTech({ onSelectServiceInquiry }: AboutServicesTechP
                   “
                 </span>
                 <p className="font-serif-editorial text-lg text-[var(--text-primary)] leading-relaxed">
-                  {ABOUT_CONTENT.quote}
+                  {content.about.quote}
                 </p>
               </blockquote>
             </RevealSection>
 
             <RevealSection delay={0.08} className="lg:col-span-7 space-y-10">
               <div className="space-y-5 text-[var(--text-secondary)] text-base md:text-[17px] leading-relaxed max-w-[65ch]">
-                {ABOUT_CONTENT.paragraphs.map((paragraph, index) => (
+                {content.about.paragraphs.map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
                 ))}
               </div>
@@ -66,10 +67,10 @@ export function AboutServicesTech({ onSelectServiceInquiry }: AboutServicesTechP
               <div className="pt-8 border-t border-[var(--border-hairline)] space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="text-sm font-semibold text-[var(--text-primary)]">
-                    Core Competencies
+                    {content.aboutSection.competencies}
                   </h3>
                   <span className="text-xs text-[var(--text-muted)]">
-                    Pilih keahlian untuk melihat fokus implementasi
+                    {content.aboutSection.competenciesHint}
                   </span>
                 </div>
 
@@ -111,7 +112,7 @@ export function AboutServicesTech({ onSelectServiceInquiry }: AboutServicesTechP
 
                 <div className="p-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/60 text-sm text-[var(--text-secondary)]">
                   <span className="font-semibold text-[var(--text-primary)]">{activeSkill}: </span>
-                  {SKILL_NOTES[activeSkill]}
+                  {content.skillNotes[activeSkill]}
                 </div>
               </div>
             </RevealSection>
@@ -130,14 +131,14 @@ export function AboutServicesTech({ onSelectServiceInquiry }: AboutServicesTechP
           <RevealSection className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div className="space-y-3 max-w-2xl">
               <p className="font-mono-tabular text-xs font-medium tracking-wide text-[var(--accent-primary)]">
-                02. Services
+                {content.servicesSection.eyebrow}
               </p>
               <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-[var(--text-primary)] text-balance">
-                Apa yang Saya Tawarkan
+                {content.servicesSection.heading}
               </h2>
             </div>
             <p className="text-sm md:text-base text-[var(--text-secondary)] max-w-md">
-              Layanan lengkap untuk kebutuhan digital bisnis kamu.
+              {content.servicesSection.subtitle}
             </p>
           </RevealSection>
 
@@ -147,7 +148,7 @@ export function AboutServicesTech({ onSelectServiceInquiry }: AboutServicesTechP
               staggerDelay={0.06}
               className="lg:col-span-6 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]"
             >
-              {SERVICES.map((service, idx) => {
+              {content.services.map((service, idx) => {
                 const isActive = idx === activeServiceIdx;
                 return (
                   <RevealItem key={service.index}>
@@ -199,7 +200,7 @@ export function AboutServicesTech({ onSelectServiceInquiry }: AboutServicesTechP
             <RevealSection delay={0.12} className="lg:col-span-6 lg:sticky lg:top-24">
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={selectedService.index}
+                  key={`${lang}-${selectedService.index}`}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
@@ -226,10 +227,14 @@ export function AboutServicesTech({ onSelectServiceInquiry }: AboutServicesTechP
                   <div className="pt-2">
                     <a
                       href="#contact"
-                      onClick={() => onSelectServiceInquiry?.(selectedService.title)}
+                      onClick={() =>
+                        onSelectServiceInquiry?.(
+                          SERVICE_INDEX_TO_OPTION_VALUE[selectedService.index] || ''
+                        )
+                      }
                       className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-semibold bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] text-[var(--accent-contrast)] transition-colors duration-150"
                     >
-                      Konsultasi {selectedService.title}
+                      {content.servicesSection.consultCta} {selectedService.title}
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
                   </div>
@@ -248,14 +253,14 @@ export function AboutServicesTech({ onSelectServiceInquiry }: AboutServicesTechP
           <RevealSection className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="space-y-2">
               <p className="font-mono-tabular text-xs font-medium tracking-wide text-[var(--accent-primary)]">
-                03. Tech Stack
+                {content.techSection.eyebrow}
               </p>
               <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
-                Tools &amp; Teknologi
+                {content.techSection.heading}
               </h2>
             </div>
             <p className="text-sm md:text-base text-[var(--text-secondary)] max-w-md">
-              Teknologi yang saya gunakan untuk membangun produk digital berkualitas tinggi.
+              {content.techSection.subtitle}
             </p>
           </RevealSection>
 
@@ -263,7 +268,7 @@ export function AboutServicesTech({ onSelectServiceInquiry }: AboutServicesTechP
             staggerDelay={0.05}
             className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3"
           >
-            {TECH_STACK.map((tech) => (
+            {content.techStack.map((tech) => (
               <RevealItem key={tech.name}>
                 <div className="h-full group p-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-elevated)] hover:border-[var(--accent-primary)] transition-colors duration-150 flex flex-col justify-between gap-4">
                   <div className="transition-transform duration-200 group-hover:scale-105 origin-left">

@@ -1,10 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { getPortfolioContent } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 
 export function BackToTopButton() {
   const [visible, setVisible] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const { lang } = useLanguage();
+  const content = getPortfolioContent(lang);
 
   useEffect(() => {
     const checkScrollPastHero = () => {
@@ -40,8 +44,8 @@ export function BackToTopButton() {
         <motion.button
           type="button"
           onClick={scrollToTop}
-          aria-label="Kembali ke atas"
-          title="Back to Top"
+          aria-label={content.misc.backToTopAria}
+          title={content.misc.backToTopTitle}
           initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12, scale: 0.94 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.94 }}

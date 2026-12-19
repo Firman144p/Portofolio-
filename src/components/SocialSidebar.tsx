@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { SITE_IDENTITY } from '../data/portfolioData';
+import { getPortfolioContent, SITE_IDENTITY } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 
 interface SocialItem {
   label: string;
@@ -56,10 +57,12 @@ const SOCIAL_ITEMS: SocialItem[] = [
 
 export function SocialSidebar() {
   const prefersReducedMotion = useReducedMotion();
+  const { lang } = useLanguage();
+  const content = getPortfolioContent(lang);
 
   return (
     <motion.aside
-      aria-label="Social Media Sidebar"
+      aria-label={content.misc.socialSidebarAria}
       initial={prefersReducedMotion ? false : { opacity: 0, x: -14 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.45, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}

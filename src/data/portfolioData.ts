@@ -151,50 +151,6 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: 'https://madesenawadental.netlify.app',
     domainHost: 'madesenawadental.netlify.app',
   },
-  {
-    id: 2,
-    category: 'business',
-    categoryLabel: 'Business',
-    name: 'Toko Online Berkah',
-    description:
-      'Website toko online dengan katalog produk, keranjang belanja, dan halaman checkout yang mudah digunakan.',
-    techs: ['React', 'Tailwind CSS', 'JavaScript'],
-    liveUrl: 'https://tokoberkahh.netlify.app/',
-    domainHost: 'tokoberkahh.netlify.app',
-  },
-  {
-    id: 3,
-    category: 'landing',
-    categoryLabel: 'Landing Page',
-    name: 'Landing Page Startup',
-    description:
-      'Landing page modern untuk startup teknologi dengan animasi interaktif dan call-to-action yang efektif.',
-    techs: ['HTML', 'CSS', 'JavaScript'],
-    liveUrl: 'https://vertexaweb.netlify.app/',
-    domainHost: 'vertexaweb.netlify.app',
-  },
-  {
-    id: 4,
-    category: 'business',
-    categoryLabel: 'Business',
-    name: 'Company Profile',
-    description:
-      'Website company profile elegan untuk perusahaan kontraktor dengan portofolio proyek dan profil tim.',
-    techs: ['HTML', 'CSS', 'JavaScript'],
-    liveUrl: 'https://kirimkilatdemo.netlify.app/',
-    domainHost: 'kirimkilatdemo.netlify.app',
-  },
-  {
-    id: 5,
-    category: 'landing',
-    categoryLabel: 'Landing Page',
-    name: 'Product Launch Page',
-    description:
-      'Landing page peluncuran produk dengan countdown timer, fitur unggulan, dan integrasi waitlist.',
-    techs: ['React', 'Tailwind CSS'],
-    liveUrl: 'https://aurummmm.netlify.app/',
-    domainHost: 'aurummmm.netlify.app',
-  },
 ];
 
 export const TESTIMONIALS: TestimonialItem[] = [
@@ -236,3 +192,505 @@ export const SERVICE_OPTIONS: string[] = [
   'UI/UX Design',
   'Lainnya',
 ];
+
+export interface ServiceOption {
+  value: string;
+  label: string;
+}
+
+export interface LocalizedContent {
+  heroDescription: string;
+  roles: string[];
+  stats: StatItem[];
+  about: {
+    title: string;
+    subtitle: string;
+    quote: string;
+    paragraphs: string[];
+  };
+  skillNotes: Record<string, string>;
+  services: ServiceItem[];
+  techStack: TechItem[];
+  projects: ProjectItem[];
+  testimonials: TestimonialItem[];
+  serviceOptions: ServiceOption[];
+  nav: {
+    home: string;
+    about: string;
+    services: string;
+    techStack: string;
+    portfolio: string;
+    contact: string;
+    hireMe: string;
+    hireMeWhatsapp: string;
+    openMenu: string;
+    closeMenu: string;
+    switchLang: string;
+  };
+  hero: {
+    lightMode: string;
+    darkMode: string;
+    activateLight: string;
+    activateDark: string;
+    viewPortfolio: string;
+    hireMe: string;
+    selectFeatured: string;
+    prevProject: string;
+    nextProject: string;
+    viewCaseStudy: string;
+    liveDemo: string;
+  };
+  aboutSection: {
+    eyebrow: string;
+    competencies: string;
+    competenciesHint: string;
+  };
+  servicesSection: {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+    consultCta: string;
+  };
+  techSection: {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+  };
+  portfolioSection: {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+    filterLabel: string;
+    filters: {
+      all: string;
+      medical: string;
+      business: string;
+      landing: string;
+    };
+    detail: string;
+    liveDemo: string;
+    close: string;
+    closeModalAria: string;
+    viewDetailAria: (name: string) => string;
+  };
+  testimonialsSection: {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+    ratingAria: string;
+    prevAria: string;
+    nextAria: string;
+  };
+  contactSection: {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+    locationLabel: string;
+    locationValue: string;
+    successTitle: string;
+    successSubtitle: string;
+    openWhatsapp: string;
+    sendAnother: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    serviceLabel: string;
+    servicePlaceholder: string;
+    messageLabel: string;
+    messagePlaceholder: string;
+    submitBtn: string;
+    directWhatsappNote: string;
+    errorRequired: string;
+    errorEmail: string;
+    waHeading: string;
+    waName: string;
+    waEmail: string;
+    waService: string;
+    waServiceNone: string;
+    waMessage: string;
+  };
+  misc: {
+    skipIntro: string;
+    backToTopAria: string;
+    backToTopTitle: string;
+    socialSidebarAria: string;
+    copyright: string;
+  };
+}
+
+const CONTENT_BY_LANG: Record<'id' | 'en', LocalizedContent> = {
+  id: {
+    heroDescription: SITE_IDENTITY.heroDescription,
+    roles: SITE_IDENTITY.roles,
+    stats: [
+      { value: '5+', label: 'Proyek Selesai' },
+      { value: '4+', label: 'Klien Puas' },
+      { value: '1+', label: 'Tahun Pengalaman' },
+      { value: '24j', label: 'Rata-rata Respons' },
+    ],
+    about: ABOUT_CONTENT,
+    skillNotes: {
+      'HTML & CSS':
+        'Semantic markup, arsitektur Fluid Grid & Flexbox, aksesibilitas WCAG AA, dan animasi 60fps.',
+      JavaScript:
+        'Interaksi DOM responsif, state management modular, validasi formulir, dan performa tinggi.',
+      'React.js':
+        'Arsitektur komponen reusable, hooks terstruktur, dan antarmuka aplikasi web modern.',
+      'UI/UX Design':
+        'Hierarki visual yang jelas, user flow berorientasi konversi, dan design system konsisten.',
+    },
+    services: SERVICES,
+    techStack: [
+      { name: 'HTML5', role: 'Markup Semantik' },
+      { name: 'CSS3', role: 'Layout Responsif' },
+      { name: 'JavaScript', role: 'Logika Interaktif' },
+      { name: 'React', role: 'Arsitektur Komponen' },
+      { name: 'Figma', role: 'Desain Antarmuka' },
+      { name: 'Git', role: 'Kontrol Versi' },
+      { name: 'Netlify', role: 'Hosting Produksi' },
+    ],
+    projects: PROJECTS,
+    testimonials: TESTIMONIALS,
+    serviceOptions: [
+      { value: 'Web Development', label: 'Web Development' },
+      { value: 'Landing Page', label: 'Landing Page' },
+      { value: 'Website Bisnis', label: 'Website Bisnis' },
+      { value: 'Website Klinik/Medis', label: 'Website Klinik/Medis' },
+      { value: 'UI/UX Design', label: 'UI/UX Design' },
+      { value: 'Lainnya', label: 'Lainnya' },
+    ],
+    nav: {
+      home: 'Beranda',
+      about: 'Tentang',
+      services: 'Layanan',
+      techStack: 'Teknologi',
+      portfolio: 'Portofolio',
+      contact: 'Kontak',
+      hireMe: 'Hire Me',
+      hireMeWhatsapp: 'Hire Me via WhatsApp',
+      openMenu: 'Buka menu navigasi',
+      closeMenu: 'Tutup menu navigasi',
+      switchLang: 'Ganti bahasa',
+    },
+    hero: {
+      lightMode: 'Light',
+      darkMode: 'Dark',
+      activateLight: 'Aktifkan mode terang',
+      activateDark: 'Aktifkan mode gelap',
+      viewPortfolio: 'Lihat Portfolio',
+      hireMe: 'Hire Me',
+      selectFeatured: 'Pilih proyek unggulan',
+      prevProject: 'Proyek sebelumnya',
+      nextProject: 'Proyek berikutnya',
+      viewCaseStudy: 'Lihat Studi Kasus',
+      liveDemo: 'Live Demo',
+    },
+    aboutSection: {
+      eyebrow: '01. Tentang Saya',
+      competencies: 'Kompetensi Utama',
+      competenciesHint: 'Pilih keahlian untuk melihat fokus implementasi',
+    },
+    servicesSection: {
+      eyebrow: '02. Layanan',
+      heading: 'Apa yang Saya Tawarkan',
+      subtitle: 'Layanan lengkap untuk kebutuhan digital bisnis kamu.',
+      consultCta: 'Konsultasi',
+    },
+    techSection: {
+      eyebrow: '03. Teknologi',
+      heading: 'Tools & Teknologi',
+      subtitle: 'Teknologi yang saya gunakan untuk membangun produk digital berkualitas tinggi.',
+    },
+    portfolioSection: {
+      eyebrow: '04. Portofolio',
+      heading: 'Project Terbaru',
+      subtitle: 'Beberapa project yang telah berhasil saya selesaikan.',
+      filterLabel: 'Filter kategori portfolio',
+      filters: {
+        all: 'Semua',
+        medical: 'Medis',
+        business: 'Bisnis',
+        landing: 'Landing Page',
+      },
+      detail: 'Detail',
+      liveDemo: 'Live Demo',
+      close: 'Tutup',
+      closeModalAria: 'Tutup detail project',
+      viewDetailAria: (name: string) => `Lihat detail ${name}`,
+    },
+    testimonialsSection: {
+      eyebrow: '05. Testimoni',
+      heading: 'Kata Mereka',
+      subtitle: 'Kepercayaan klien adalah prioritas utama saya.',
+      ratingAria: 'Rating 5 dari 5',
+      prevAria: 'Testimoni sebelumnya',
+      nextAria: 'Testimoni berikutnya',
+    },
+    contactSection: {
+      eyebrow: '06. Kontak',
+      heading: 'Ayo Berkolaborasi!',
+      subtitle: 'Punya project menarik? Hubungi saya dan wujudkan ide kamu.',
+      locationLabel: 'Lokasi',
+      locationValue: 'Indonesia',
+      successTitle: 'Pesan berhasil terkirim!',
+      successSubtitle: 'Saya akan menghubungi kamu segera.',
+      openWhatsapp: 'Buka WhatsApp',
+      sendAnother: 'Kirim Pesan Lain',
+      nameLabel: 'Nama Lengkap',
+      namePlaceholder: 'John Doe',
+      emailLabel: 'Email',
+      emailPlaceholder: 'john@email.com',
+      serviceLabel: 'Jenis Layanan',
+      servicePlaceholder: 'Pilih layanan...',
+      messageLabel: 'Pesan',
+      messagePlaceholder: 'Ceritakan project atau kebutuhan kamu...',
+      submitBtn: 'Kirim Pesan',
+      directWhatsappNote: 'Terhubung langsung ke WhatsApp',
+      errorRequired: 'Mohon isi nama lengkap, email, dan pesan terlebih dahulu.',
+      errorEmail: 'Mohon masukkan alamat email yang valid.',
+      waHeading: 'Pesan dari Portfolio Website',
+      waName: 'Nama',
+      waEmail: 'Email',
+      waService: 'Layanan',
+      waServiceNone: 'Belum dipilih',
+      waMessage: 'Pesan',
+    },
+    misc: {
+      skipIntro: 'Skip Intro',
+      backToTopAria: 'Kembali ke atas',
+      backToTopTitle: 'Kembali ke Atas',
+      socialSidebarAria: 'Sidebar Media Sosial',
+      copyright: '© 2025 Firman Pratama. Hak cipta dilindungi.',
+    },
+  },
+  en: {
+    heroDescription:
+      'Crafting websites that are not only visually compelling, but also functional and high-performing. The right digital solution for your business.',
+    roles: ['Web Developer', 'UI Designer', 'Problem Solver', 'Freelancer'],
+    stats: HERO_STATS,
+    about: {
+      title: "I'm Firman Pratama",
+      subtitle: 'A Web Developer passionate about crafting meaningful digital experiences.',
+      quote:
+        'Focused on clean code, striking design, and results that actually convert — not just looking good.',
+      paragraphs: [
+        "Hello! I'm Firman Pratama, a Web Developer focused on building professional, modern, and responsive websites. I have experience building websites across industries — from business sites and medical clinics to high-converting landing pages.",
+        'One of the projects I am proudest of is the live dental clinic website for Madesenawadental. I am committed to delivering the best results with clean code and standout design.',
+      ],
+    },
+    skillNotes: {
+      'HTML & CSS':
+        'Semantic markup, Fluid Grid & Flexbox architecture, WCAG AA accessibility, and smooth 60fps animations.',
+      JavaScript:
+        'Responsive DOM interactions, modular state management, form validation, and fast runtime performance.',
+      'React.js':
+        'Reusable component architecture, well-structured hooks, and modern web application interfaces.',
+      'UI/UX Design':
+        'Clear visual hierarchy, conversion-focused user flows, and consistent design systems.',
+    },
+    services: [
+      {
+        index: '01',
+        title: 'Web Development',
+        description:
+          'Professional website development with modern technologies, clean code, and optimal performance.',
+        specialty: 'HTML · CSS · JavaScript',
+      },
+      {
+        index: '02',
+        title: 'UI/UX Design',
+        description:
+          'Intuitive and engaging interfaces designed to turn visitors into loyal customers.',
+        specialty: 'Figma · Design System',
+      },
+      {
+        index: '03',
+        title: 'Landing Page',
+        description:
+          'High-converting landing pages that load fast and stay responsive across every device.',
+        specialty: 'Conversion Focused',
+      },
+      {
+        index: '04',
+        title: 'Business Website',
+        description:
+          'Comprehensive website solutions for your business — from company profiles to online stores.',
+        specialty: 'Business · E-commerce',
+      },
+      {
+        index: '05',
+        title: 'Clinic & Medical Website',
+        description:
+          'Professional websites for clinics, doctors, and healthcare providers with booking flows and full profiles.',
+        specialty: 'Medical · Healthcare',
+      },
+      {
+        index: '06',
+        title: 'Responsive Design',
+        description:
+          'Every website I build looks sharp and works seamlessly across desktop, tablet, and mobile.',
+        specialty: 'Mobile First',
+      },
+    ],
+    techStack: TECH_STACK,
+    projects: [
+      {
+        id: 1,
+        category: 'medical',
+        categoryLabel: 'Medical',
+        name: 'Madesenawadental Clinic',
+        description:
+          'Professional dental clinic website featuring dr. Made Senawa, services, gallery, and contact form with a clean responsive layout.',
+        techs: ['HTML', 'CSS', 'JavaScript'],
+        liveUrl: 'https://madesenawadental.netlify.app',
+        domainHost: 'madesenawadental.netlify.app',
+      },
+    ],
+    testimonials: [
+      {
+        initials: 'MS',
+        name: 'dr. Made Senawa',
+        role: 'Madesenawadental Clinic',
+        quote:
+          '"Firman was very professional and fast in building our clinic website. The result exceeded expectations — clean design and easy for our patients to use."',
+      },
+      {
+        initials: 'AR',
+        name: 'Andi Rahman',
+        role: 'Online Store Owner',
+        quote:
+          '"The landing page Firman built genuinely boosted our sales. Responsive, fast, and converts really well. Highly recommended!"',
+      },
+      {
+        initials: 'SR',
+        name: 'Siti Rahma',
+        role: 'Owner, CV Berkah Jaya',
+        quote:
+          '"Smooth communication, responsive revisions, and a very satisfying final result. Our business website looks far more professional now."',
+      },
+      {
+        initials: 'BK',
+        name: 'Budi Kusuma',
+        role: 'Founder, StartupKu',
+        quote:
+          '"Firman truly understands client needs. The website he built is not only polished, it is also fast and easy to maintain. Worth every penny!"',
+      },
+    ],
+    serviceOptions: [
+      { value: 'Web Development', label: 'Web Development' },
+      { value: 'Landing Page', label: 'Landing Page' },
+      { value: 'Website Bisnis', label: 'Business Website' },
+      { value: 'Website Klinik/Medis', label: 'Clinic & Medical Website' },
+      { value: 'UI/UX Design', label: 'UI/UX Design' },
+      { value: 'Lainnya', label: 'Other' },
+    ],
+    nav: {
+      home: 'Home',
+      about: 'About',
+      services: 'Services',
+      techStack: 'Tech Stack',
+      portfolio: 'Portfolio',
+      contact: 'Contact',
+      hireMe: 'Hire Me',
+      hireMeWhatsapp: 'Hire Me via WhatsApp',
+      openMenu: 'Open navigation menu',
+      closeMenu: 'Close navigation menu',
+      switchLang: 'Switch language',
+    },
+    hero: {
+      lightMode: 'Light',
+      darkMode: 'Dark',
+      activateLight: 'Switch to light mode',
+      activateDark: 'Switch to dark mode',
+      viewPortfolio: 'View Portfolio',
+      hireMe: 'Hire Me',
+      selectFeatured: 'Select featured project',
+      prevProject: 'Previous project',
+      nextProject: 'Next project',
+      viewCaseStudy: 'View Case Study',
+      liveDemo: 'Live Demo',
+    },
+    aboutSection: {
+      eyebrow: '01. About Me',
+      competencies: 'Core Competencies',
+      competenciesHint: 'Select a skill to see implementation focus',
+    },
+    servicesSection: {
+      eyebrow: '02. Services',
+      heading: 'What I Offer',
+      subtitle: 'Complete services tailored for your digital business needs.',
+      consultCta: 'Discuss',
+    },
+    techSection: {
+      eyebrow: '03. Tech Stack',
+      heading: 'Tools & Technologies',
+      subtitle: 'Technologies I use to build high-quality digital products.',
+    },
+    portfolioSection: {
+      eyebrow: '04. Portfolio',
+      heading: 'Latest Projects',
+      subtitle: 'A selection of projects I have successfully delivered.',
+      filterLabel: 'Filter portfolio category',
+      filters: {
+        all: 'All',
+        medical: 'Medical',
+        business: 'Business',
+        landing: 'Landing Page',
+      },
+      detail: 'Details',
+      liveDemo: 'Live Demo',
+      close: 'Close',
+      closeModalAria: 'Close project details',
+      viewDetailAria: (name: string) => `View details for ${name}`,
+    },
+    testimonialsSection: {
+      eyebrow: '05. Testimonials',
+      heading: 'Client Words',
+      subtitle: 'Client trust is always my top priority.',
+      ratingAria: '5 out of 5 rating',
+      prevAria: 'Previous testimonial',
+      nextAria: 'Next testimonial',
+    },
+    contactSection: {
+      eyebrow: '06. Contact',
+      heading: "Let's Collaborate!",
+      subtitle: 'Have an exciting project? Reach out and let us bring your idea to life.',
+      locationLabel: 'Location',
+      locationValue: 'Indonesia',
+      successTitle: 'Message sent successfully!',
+      successSubtitle: 'I will get back to you shortly.',
+      openWhatsapp: 'Open WhatsApp',
+      sendAnother: 'Send Another Message',
+      nameLabel: 'Full Name',
+      namePlaceholder: 'John Doe',
+      emailLabel: 'Email',
+      emailPlaceholder: 'john@email.com',
+      serviceLabel: 'Service Type',
+      servicePlaceholder: 'Select a service...',
+      messageLabel: 'Message',
+      messagePlaceholder: 'Tell me about your project or needs...',
+      submitBtn: 'Send Message',
+      directWhatsappNote: 'Connects directly to WhatsApp',
+      errorRequired: 'Please enter your full name, email, and message first.',
+      errorEmail: 'Please enter a valid email address.',
+      waHeading: 'Message from Portfolio Website',
+      waName: 'Name',
+      waEmail: 'Email',
+      waService: 'Service',
+      waServiceNone: 'Not selected',
+      waMessage: 'Message',
+    },
+    misc: {
+      skipIntro: 'Skip Intro',
+      backToTopAria: 'Back to top',
+      backToTopTitle: 'Back to Top',
+      socialSidebarAria: 'Social Media Sidebar',
+      copyright: '© 2025 Firman Pratama. All rights reserved.',
+    },
+  },
+};
+
+export function getPortfolioContent(lang: 'id' | 'en'): LocalizedContent {
+  return CONTENT_BY_LANG[lang];
+}

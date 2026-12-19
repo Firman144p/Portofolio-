@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Moon, Sun } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { HERO_STATS, PROJECTS, SERVICES, SITE_IDENTITY } from '../data/portfolioData';
+import { getPortfolioContent, SITE_IDENTITY } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 import { ProjectArtwork } from './ProjectArtwork';
 import { RevealItem, RevealStaggerGroup } from './RevealSection';
 
@@ -19,20 +20,24 @@ export function HeroSection({
   introRevealed = true,
 }: HeroSectionProps) {
   const prefersReducedMotion = useReducedMotion();
+  const { lang } = useLanguage();
+  const content = getPortfolioContent(lang);
+
   const [roleIndex, setRoleIndex] = useState(0);
   const [showcaseIndex, setShowcaseIndex] = useState(0);
 
-  const featuredProjects = PROJECTS.slice(0, 3);
-  const activeProject = featuredProjects[showcaseIndex];
+  const featuredProjects = content.projects.slice(0, 3);
+  const safeShowcaseIndex = featuredProjects.length > 0 ? showcaseIndex % featuredProjects.length : 0;
+  const activeProject = featuredProjects[safeShowcaseIndex];
 
   useEffect(() => {
     const timer = window.setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % SITE_IDENTITY.roles.length);
+      setRoleIndex((prev) => (prev + 1) % content.roles.length);
     }, 2600);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [content.roles.length]);
 
-  const marqueeItems = SERVICES.map((s) => s.title);
+  const marqueeItems = content.services.map((s) => s.title);
 
   return (
     <section
@@ -68,14 +73,14 @@ export function HeroSection({
                   </span>
                   <AnimatePresence mode="wait">
                     <motion.span
-                      key={SITE_IDENTITY.roles[roleIndex]}
+                      key={content.roles[roleIndex]}
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.2 }}
                       className="inline-block text-[var(--accent-primary)] font-semibold"
                     >
-                      {SITE_IDENTITY.roles[roleIndex]}
+                      {content.roles[roleIndex]}
                     </motion.span>
                   </AnimatePresence>
                 </p>
@@ -83,11 +88,11 @@ export function HeroSection({
                 <button
                   type="button"
                   onClick={onToggleTheme}
-                  aria-label={isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
+                  aria-label={isDark ? content.hero.activateLight : content.hero.activateDark}
                   className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
-                  <span>{isDark ? 'Light' : 'Dark'}</span>
+                  <span>{isDark ? content.hero.lightMode : content.hero.darkMode}</span>
                 </button>
               </div>
 
@@ -99,7 +104,7 @@ export function HeroSection({
               </h1>
 
               <p className="text-base md:text-lg text-[var(--text-secondary)] max-w-[54ch] leading-relaxed">
-                {SITE_IDENTITY.heroDescription}
+                {content.heroDescription}
               </p>
             </div>
 
@@ -109,7 +114,7 @@ export function HeroSection({
                   href="#portfolio"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] text-[var(--accent-contrast)] transition-all duration-150 whitespace-nowrap shrink-0 shadow-lg shadow-blue-500/20"
                 >
-                  Lihat Portfolio
+                  {content.hero.viewPortfolio}
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </a>
 
@@ -119,7 +124,7 @@ export function HeroSection({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold border border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-[var(--text-primary)] hover:border-[var(--text-muted)] transition-colors duration-150 whitespace-nowrap shrink-0"
                 >
-                  Hire Me
+                  {content.hero.hireMe}
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               </div>
@@ -174,7 +179,7 @@ export function HeroSection({
             <div className="w-full rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-elevated)] overflow-hidden flex flex-col justify-between shadow-xl shadow-black/5 dark:shadow-black/30">
               {/* Showcase Deck Switcher Bar */}
               <div className="px-4 py-3 border-b border-[var(--border-hairline)] flex items-center justify-between gap-3 bg-[var(--surface-subtle)]/60">
-                <div className="flex items-center gap-1 overflow-x-auto" role="tablist" aria-label="Pilih proyek unggulan">
+                <div className="flex items-center gap-1 overflow-x-auto" role="tablist" aria-label={content.hero.selectFeatured}>
                   {featuredProjects.map((proj, idx) => {
                     const isSelected = idx === showcaseIndex;
                     return (
@@ -199,32 +204,34 @@ export function HeroSection({
                   })}
                 </div>
 
-                <div className="flex items-center gap-1 shrink-0">
-                  <button
-                    type="button"
-                    aria-label="Proyek sebelumnya"
-                    onClick={() =>
-                      setShowcaseIndex((prev) => (prev - 1 + featuredProjects.length) % featuredProjects.length)
-                    }
-                    className="w-7 h-7 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
-                  >
-                    <ChevronLeft className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Proyek berikutnya"
-                    onClick={() => setShowcaseIndex((prev) => (prev + 1) % featuredProjects.length)}
-                    className="w-7 h-7 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
-                  >
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
+                {featuredProjects.length > 1 && (
+                  <div className="flex items-center gap-1 shrink-0">
+                    <button
+                      type="button"
+                      aria-label={content.hero.prevProject}
+                      onClick={() =>
+                        setShowcaseIndex((prev) => (prev - 1 + featuredProjects.length) % featuredProjects.length)
+                      }
+                      className="w-7 h-7 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                    >
+                      <ChevronLeft className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={content.hero.nextProject}
+                      onClick={() => setShowcaseIndex((prev) => (prev + 1) % featuredProjects.length)}
+                      className="w-7 h-7 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                    >
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                )}
               </div>
 
               {/* Animated Project Stage */}
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={activeProject.id}
+                  key={`${lang}-${activeProject.id}`}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
@@ -255,7 +262,7 @@ export function HeroSection({
                         onClick={() => onOpenProject(activeProject.id)}
                         className="text-xs font-semibold text-[var(--text-primary)] hover:text-[var(--accent-primary)] transition-colors duration-150 cursor-pointer"
                       >
-                        Lihat Studi Kasus
+                        {content.hero.viewCaseStudy}
                       </button>
                       <a
                         href={activeProject.liveUrl}
@@ -263,7 +270,7 @@ export function HeroSection({
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-primary)] hover:underline whitespace-nowrap shrink-0"
                       >
-                        Live Demo
+                        {content.hero.liveDemo}
                         <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </a>
                     </div>
@@ -279,8 +286,8 @@ export function HeroSection({
           staggerDelay={0.07}
           className="mt-14 py-8 border-t border-[var(--border-hairline)] grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8"
         >
-          {HERO_STATS.map((stat) => (
-            <RevealItem key={stat.label} className="space-y-1">
+          {content.stats.map((stat, idx) => (
+            <RevealItem key={idx} className="space-y-1">
               <div className="font-mono-tabular text-2xl md:text-3xl font-semibold text-[var(--text-primary)]">
                 {stat.value}
               </div>

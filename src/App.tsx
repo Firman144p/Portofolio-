@@ -15,7 +15,7 @@ import { SocialSidebar } from './components/SocialSidebar';
 import { BackToTopButton } from './components/BackToTopButton';
 import { IntroCurtain } from './components/IntroCurtain';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { PROJECTS, ProjectItem } from './data/portfolioData';
+import { LanguageProvider } from './context/LanguageContext';
 
 function readStoredTheme(): boolean {
   try {
@@ -36,7 +36,7 @@ function writeStoredTheme(isDark: boolean): void {
 
 export default function App() {
   const [isDark, setIsDark] = useState<boolean>(readStoredTheme);
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [selectedProjectId, setSelectedProjectId] = useState<number | null>(null);
   const [preselectedService, setPreselectedService] = useState<string>('');
   const [introRevealed, setIntroRevealed] = useState<boolean>(false);
   const [introComplete, setIntroComplete] = useState<boolean>(false);
@@ -62,7 +62,7 @@ export default function App() {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setSelectedProject(null);
+        setSelectedProjectId(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -70,48 +70,49 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = selectedProject ? 'hidden' : '';
+    document.body.style.overflow = selectedProjectId !== null ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
-  }, [selectedProject]);
+  }, [selectedProjectId]);
 
   const handleOpenProjectById = (id: number) => {
-    const found = PROJECTS.find((p) => p.id === id) || null;
-    setSelectedProject(found);
+    setSelectedProjectId(id);
   };
 
   return (
     <ErrorBoundary>
-      <div className="min-h-screen bg-[var(--surface-canvas)] text-[var(--text-primary)]">
-        {!introComplete && (
-          <IntroCurtain
-            onRevealStart={handleRevealStart}
-            onComplete={handleIntroComplete}
-          />
-        )}
-        <ScrollProgressBar />
-        <Navbar introRevealed={introRevealed} />
-        <SocialSidebar />
-        <main>
-          <HeroSection
-            isDark={isDark}
-            onToggleTheme={() => setIsDark((prev) => !prev)}
-            onOpenProject={handleOpenProjectById}
-            introRevealed={introRevealed}
-          />
-          <SectionSeparator variant="accent" />
-          <AboutServicesTech onSelectServiceInquiry={setPreselectedService} />
-          <SectionSeparator variant="accent" />
-          <PortfolioSection
-            selectedProject={selectedProject}
-            onSelectProject={setSelectedProject}
-          />
-          <SectionSeparator variant="accent" />
-          <TestimonialsContactFooter preselectedService={preselectedService} />
-        </main>
-        <BackToTopButton />
-      </div>
+      <LanguageProvider>
+        <div className="min-h-screen bg-[var(--surface-canvas)] text-[var(--text-primary)]">
+          {!introComplete && (
+            <IntroCurtain
+              onRevealStart={handleRevealStart}
+              onComplete={handleIntroComplete}
+            />
+          )}
+          <ScrollProgressBar />
+          <Navbar introRevealed={introRevealed} />
+          <SocialSidebar />
+          <main>
+            <HeroSection
+              isDark={isDark}
+              onToggleTheme={() => setIsDark((prev) => !prev)}
+              onOpenProject={handleOpenProjectById}
+              introRevealed={introRevealed}
+            />
+            <SectionSeparator variant="accent" />
+            <AboutServicesTech onSelectServiceInquiry={setPreselectedService} />
+            <SectionSeparator variant="accent" />
+            <PortfolioSection
+              selectedProjectId={selectedProjectId}
+              onSelectProjectId={setSelectedProjectId}
+            />
+            <SectionSeparator variant="accent" />
+            <TestimonialsContactFooter preselectedService={preselectedService} />
+          </main>
+          <BackToTopButton />
+        </div>
+      </LanguageProvider>
     </ErrorBoundary>
   );
 }

@@ -94,12 +94,19 @@ export function TechGlyph({ name }: { name: string }) {
 export function ProjectArtwork({
   project,
   size = 'md',
+  fullHeight = false,
 }: {
   project: ProjectItem;
   size?: 'sm' | 'md' | 'lg';
+  fullHeight?: boolean;
 }) {
-  const heightClass =
-    size === 'sm' ? 'h-56 sm:h-60' : size === 'lg' ? 'h-64 sm:h-76' : 'h-60 sm:h-68';
+  const heightClass = fullHeight
+    ? 'h-64 sm:h-80 lg:h-full lg:min-h-[22rem]'
+    : size === 'sm'
+      ? 'h-56 sm:h-60'
+      : size === 'lg'
+        ? 'h-64 sm:h-76'
+        : 'h-60 sm:h-68';
 
   const palettes: Record<
     number,
@@ -146,7 +153,7 @@ export function ProjectArtwork({
 
   return (
     <div
-      className={`relative w-full ${heightClass} overflow-hidden select-none border-b border-[var(--border-hairline)]`}
+      className={`relative w-full ${heightClass} overflow-hidden select-none border-b border-[var(--border-hairline)] ${fullHeight ? 'lg:border-b-0' : ''}`}
       style={{ background: p.canvas }}
     >
       {/* Studio radial spotlight behind devices */}

@@ -1,17 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion, Variants } from 'framer-motion';
-import { SITE_IDENTITY } from '../data/portfolioData';
-
-const NAV_ITEMS = [
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Tech Stack', href: '#techstack' },
-  { label: 'Portfolio', href: '#portfolio' },
-  { label: 'Contact', href: '#contact' },
-];
-
-const MOBILE_LINKS = [{ label: 'Home', href: '#home' }, ...NAV_ITEMS];
+import { getPortfolioContent, SITE_IDENTITY } from '../data/portfolioData';
+import { Language, useLanguage } from '../context/LanguageContext';
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -23,6 +14,22 @@ export function Navbar({ introRevealed = true }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const { lang, setLang } = useLanguage();
+  const content = getPortfolioContent(lang);
+
+  const navItems = [
+    { label: content.nav.about, href: '#about' },
+    { label: content.nav.services, href: '#services' },
+    { label: content.nav.techStack, href: '#techstack' },
+    { label: content.nav.portfolio, href: '#portfolio' },
+    { label: content.nav.contact, href: '#contact' },
+  ];
+
+  const mobileLinks = [{ label: content.nav.home, href: '#home' }, ...navItems];
+
+  const handleSelectLanguage = (next: Language) => {
+    setLang(next);
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -83,19 +90,19 @@ export function Navbar({ introRevealed = true }: NavbarProps) {
             : 'bg-transparent border-b border-transparent'
         }`}
       >
-        <div className="max-w-[1200px] mx-auto px-6 h-14 md:h-16 flex items-center justify-between gap-8">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-14 md:h-16 flex items-center justify-between gap-3 md:gap-8">
           {/* Zone 1: Brand Emblem + Wordmark */}
           <a
             href="#home"
             onClick={() => setMobileOpen(false)}
-            className="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-primary)]"
+            className="inline-flex items-center gap-2 sm:gap-2.5 font-display text-base sm:text-lg font-bold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-primary)]"
           >
             <img
               src="/logo.png"
               alt=""
               width={32}
               height={32}
-              className="w-8 h-8 object-contain shrink-0 drop-shadow-[0_1px_2px_rgba(9,9,11,0.35)] dark:drop-shadow-none"
+              className="w-7 h-7 sm:w-8 sm:h-8 object-contain shrink-0 drop-shadow-[0_1px_2px_rgba(9,9,11,0.35)] dark:drop-shadow-none"
               aria-hidden="true"
             />
             <span>
@@ -106,7 +113,7 @@ export function Navbar({ introRevealed = true }: NavbarProps) {
 
           {/* Zone 2: Primary Navigation Links */}
           <nav className="hidden md:flex items-center gap-7" aria-label="Primary Navigation">
-            {NAV_ITEMS.map((item) => (
+            {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -117,24 +124,49 @@ export function Navbar({ introRevealed = true }: NavbarProps) {
             ))}
           </nav>
 
-          {/* Zone 3: Single Primary Action (+ Animated Mobile Menu Trigger) */}
-          <div className="flex items-center gap-3 shrink-0">
+          {/* Zone 3: Language Switcher + Primary Action (+ Animated Mobile Menu Trigger) */}
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <div
+              role="group"
+              aria-label={content.nav.switchLang}
+              className="inline-flex items-center p-0.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-elevated)]/90 shrink-0"
+            >
+              {(['id', 'en'] as const).map((code) => {
+                const isActive = lang === code;
+                return (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => handleSelectLanguage(code)}
+                    aria-pressed={isActive}
+                    className={`relative px-2 py-1 rounded-md font-mono-tabular text-[11px] font-semibold uppercase tracking-wide transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent-primary)] ${
+                      isActive
+                        ? 'bg-[var(--accent-primary)] text-[var(--accent-contrast)]'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {code}
+                  </button>
+                );
+              })}
+            </div>
+
             <a
               href={SITE_IDENTITY.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] text-[var(--accent-contrast)] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
             >
-              Hire Me
+              {content.nav.hireMe}
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
 
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              aria-label={mobileOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+              aria-label={mobileOpen ? content.nav.closeMenu : content.nav.openMenu}
               aria-expanded={mobileOpen}
-              className="md:hidden inline-flex flex-col items-center justify-center gap-[5px] w-11 h-11 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-[var(--text-primary)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
+              className="md:hidden inline-flex flex-col items-center justify-center gap-[5px] w-10 h-10 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-[var(--text-primary)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
             >
               <motion.span
                 animate={
@@ -187,7 +219,7 @@ export function Navbar({ introRevealed = true }: NavbarProps) {
               className="flex flex-col"
               aria-label="Mobile Navigation"
             >
-              {MOBILE_LINKS.map((item, idx) => (
+              {mobileLinks.map((item, idx) => (
                 <motion.a
                   key={item.href}
                   href={item.href}
@@ -210,7 +242,7 @@ export function Navbar({ introRevealed = true }: NavbarProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={prefersReducedMotion ? undefined : { opacity: 0, y: 8 }}
               transition={{ duration: prefersReducedMotion ? 0 : 0.25, delay: 0.16, ease: EASE_OUT_EXPO }}
-              className="pt-6"
+              className="pt-6 space-y-3"
             >
               <a
                 href={SITE_IDENTITY.whatsappUrl}
@@ -219,7 +251,7 @@ export function Navbar({ introRevealed = true }: NavbarProps) {
                 onClick={() => setMobileOpen(false)}
                 className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] text-[var(--accent-contrast)] transition-colors"
               >
-                Hire Me via WhatsApp
+                {content.nav.hireMeWhatsapp}
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </motion.div>

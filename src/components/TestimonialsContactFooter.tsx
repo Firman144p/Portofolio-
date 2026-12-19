@@ -9,11 +9,8 @@ import {
   Send,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
-import {
-  SERVICE_OPTIONS,
-  SITE_IDENTITY,
-  TESTIMONIALS,
-} from '../data/portfolioData';
+import { getPortfolioContent, SERVICE_OPTIONS, SITE_IDENTITY } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 import { RevealItem, RevealSection, RevealStaggerGroup } from './RevealSection';
 import { SectionSeparator } from './SectionSeparator';
 
@@ -22,12 +19,15 @@ interface TestimonialsContactFooterProps {
 }
 
 export function TestimonialsContactFooter({ preselectedService }: TestimonialsContactFooterProps) {
+  const { lang } = useLanguage();
+  const content = getPortfolioContent(lang);
+
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [nama, setNama] = useState('');
   const [email, setEmail] = useState('');
   const [layanan, setLayanan] = useState('');
   const [pesan, setPesan] = useState('');
-  const [errorMsg, setErrorMsg] = useState('');
+  const [errorType, setErrorType] = useState<'' | 'required' | 'email'>('');
   const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
 
   useEffect(() => {
@@ -36,7 +36,17 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
     }
   }, [preselectedService]);
 
-  const currentTestimonial = TESTIMONIALS[activeTestimonial];
+  const currentTestimonial = content.testimonials[activeTestimonial];
+  const selectedServiceLabel =
+    content.serviceOptions.find((opt) => opt.value === layanan)?.label ||
+    content.contactSection.waServiceNone;
+
+  const errorMsg =
+    errorType === 'required'
+      ? content.contactSection.errorRequired
+      : errorType === 'email'
+        ? content.contactSection.errorEmail
+        : '';
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,29 +55,29 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
     const cleanPesan = pesan.trim();
 
     if (!cleanNama || !cleanEmail || !cleanPesan) {
-      setErrorMsg('Mohon isi nama lengkap, email, dan pesan terlebih dahulu.');
+      setErrorType('required');
       return;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(cleanEmail)) {
-      setErrorMsg('Mohon masukkan alamat email yang valid.');
+      setErrorType('email');
       return;
     }
 
-    setErrorMsg('');
+    setErrorType('');
     const teks = encodeURIComponent(
-      '🌐 *Pesan dari Portfolio Website*\n\n' +
-        '👤 *Nama:* ' +
+      `🌐 *${content.contactSection.waHeading}*\n\n` +
+        `👤 *${content.contactSection.waName}:* ` +
         cleanNama +
         '\n' +
-        '📧 *Email:* ' +
+        `📧 *${content.contactSection.waEmail}:* ` +
         cleanEmail +
         '\n' +
-        '🛠️ *Layanan:* ' +
-        (layanan || 'Belum dipilih') +
+        `🛠️ *${content.contactSection.waService}:* ` +
+        selectedServiceLabel +
         '\n\n' +
-        '💬 *Pesan:*\n' +
+        `💬 *${content.contactSection.waMessage}:*\n` +
         cleanPesan
     );
 
@@ -91,14 +101,14 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
           <RevealSection className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div className="space-y-3">
               <p className="font-mono-tabular text-xs font-medium tracking-wide text-[var(--accent-primary)]">
-                05. Testimonials
+                {content.testimonialsSection.eyebrow}
               </p>
               <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-[var(--text-primary)] text-balance">
-                Kata Mereka
+                {content.testimonialsSection.heading}
               </h2>
             </div>
             <p className="text-sm md:text-base text-[var(--text-secondary)]">
-              Kepercayaan klien adalah prioritas utama saya.
+              {content.testimonialsSection.subtitle}
             </p>
           </RevealSection>
 
@@ -107,7 +117,7 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
             <RevealSection delay={0.05} className="lg:col-span-7 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-7 sm:p-10 flex flex-col justify-between gap-8">
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3 text-xs">
-                  <span className="text-amber-500 tracking-widest" aria-label="Rating 5 dari 5">
+                  <span className="text-amber-500 tracking-widest" aria-label={content.testimonialsSection.ratingAria}>
                     ★★★★★
                   </span>
                   <span className="font-mono-tabular text-[var(--text-muted)]">5.0 / 5.0</span>
@@ -116,9 +126,11 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
-                    aria-label="Testimoni sebelumnya"
+                    aria-label={content.testimonialsSection.prevAria}
                     onClick={() =>
-                      setActiveTestimonial((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)
+                      setActiveTestimonial(
+                        (prev) => (prev - 1 + content.testimonials.length) % content.testimonials.length
+                      )
                     }
                     className="w-8 h-8 rounded-lg border border-[var(--border-hairline)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                   >
@@ -126,8 +138,10 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
                   </button>
                   <button
                     type="button"
-                    aria-label="Testimoni berikutnya"
-                    onClick={() => setActiveTestimonial((prev) => (prev + 1) % TESTIMONIALS.length)}
+                    aria-label={content.testimonialsSection.nextAria}
+                    onClick={() =>
+                      setActiveTestimonial((prev) => (prev + 1) % content.testimonials.length)
+                    }
                     className="w-8 h-8 rounded-lg border border-[var(--border-hairline)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                   >
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -137,7 +151,7 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
 
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={currentTestimonial.name}
+                  key={`${lang}-${currentTestimonial.name}`}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
@@ -169,7 +183,7 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
               delayChildren={0.08}
               className="lg:col-span-5 flex flex-col justify-between gap-3"
             >
-              {TESTIMONIALS.map((item, idx) => {
+              {content.testimonials.map((item, idx) => {
                 const isActive = idx === activeTestimonial;
                 return (
                   <RevealItem key={item.name}>
@@ -225,13 +239,13 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
             <RevealSection className="lg:col-span-5 space-y-8">
               <div className="space-y-3">
                 <p className="font-mono-tabular text-xs font-medium tracking-wide text-[var(--accent-primary)]">
-                  06. Contact
+                  {content.contactSection.eyebrow}
                 </p>
                 <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-[var(--text-primary)] text-balance">
-                  Ayo Berkolaborasi!
+                  {content.contactSection.heading}
                 </h2>
                 <p className="text-sm md:text-base text-[var(--text-secondary)]">
-                  Punya project menarik? Hubungi saya dan wujudkan ide kamu.
+                  {content.contactSection.subtitle}
                 </p>
               </div>
 
@@ -287,9 +301,11 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
                       <MapPin className="w-4 h-4" aria-hidden="true" />
                     </div>
                     <div>
-                      <div className="text-xs text-[var(--text-muted)]">Lokasi</div>
+                      <div className="text-xs text-[var(--text-muted)]">
+                        {content.contactSection.locationLabel}
+                      </div>
                       <div className="text-sm font-medium text-[var(--text-primary)]">
-                        {SITE_IDENTITY.location}
+                        {content.contactSection.locationValue}
                       </div>
                     </div>
                   </div>
@@ -306,10 +322,10 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
                   </div>
                   <div className="space-y-2">
                     <h3 className="font-display text-2xl font-bold text-[var(--text-primary)]">
-                      Pesan berhasil terkirim!
+                      {content.contactSection.successTitle}
                     </h3>
                     <p className="text-sm text-[var(--text-secondary)]">
-                      Saya akan menghubungi kamu segera.
+                      {content.contactSection.successSubtitle}
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -319,7 +335,7 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] text-[var(--accent-contrast)]"
                     >
-                      Buka WhatsApp
+                      {content.contactSection.openWhatsapp}
                       <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                     </a>
                     <button
@@ -333,7 +349,7 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
                       }}
                       className="px-4 py-2.5 rounded-lg text-sm font-medium border border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                     >
-                      Kirim Pesan Lain
+                      {content.contactSection.sendAnother}
                     </button>
                   </div>
                 </div>
@@ -346,7 +362,7 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
                       <label htmlFor="inputNama" className="block text-xs font-medium text-[var(--text-secondary)]">
-                        Nama Lengkap
+                        {content.contactSection.nameLabel}
                       </label>
                       <input
                         id="inputNama"
@@ -356,14 +372,14 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
                         autoComplete="name"
                         value={nama}
                         onChange={(e) => setNama(e.target.value)}
-                        placeholder="John Doe"
+                        placeholder={content.contactSection.namePlaceholder}
                         className="w-full h-11 px-3.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-2 focus:outline-[var(--accent-primary)]"
                       />
                     </div>
 
                     <div className="space-y-1.5">
                       <label htmlFor="inputEmail" className="block text-xs font-medium text-[var(--text-secondary)]">
-                        Email
+                        {content.contactSection.emailLabel}
                       </label>
                       <input
                         id="inputEmail"
@@ -373,7 +389,7 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
                         autoComplete="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="john@email.com"
+                        placeholder={content.contactSection.emailPlaceholder}
                         className="w-full h-11 px-3.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-2 focus:outline-[var(--accent-primary)]"
                       />
                     </div>
@@ -381,7 +397,7 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
 
                   <div className="space-y-1.5">
                     <label htmlFor="inputLayanan" className="block text-xs font-medium text-[var(--text-secondary)]">
-                      Jenis Layanan
+                      {content.contactSection.serviceLabel}
                     </label>
                     <select
                       id="inputLayanan"
@@ -389,10 +405,10 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
                       onChange={(e) => setLayanan(e.target.value)}
                       className="w-full h-11 px-3.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-sm text-[var(--text-primary)] focus:outline-2 focus:outline-[var(--accent-primary)]"
                     >
-                      <option value="">Pilih layanan...</option>
-                      {SERVICE_OPTIONS.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {opt}
+                      <option value="">{content.contactSection.servicePlaceholder}</option>
+                      {content.serviceOptions.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
                         </option>
                       ))}
                     </select>
@@ -400,7 +416,7 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
 
                   <div className="space-y-1.5">
                     <label htmlFor="inputPesan" className="block text-xs font-medium text-[var(--text-secondary)]">
-                      Pesan
+                      {content.contactSection.messageLabel}
                     </label>
                     <textarea
                       id="inputPesan"
@@ -409,7 +425,7 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
                       maxLength={1000}
                       value={pesan}
                       onChange={(e) => setPesan(e.target.value)}
-                      placeholder="Ceritakan project atau kebutuhan kamu..."
+                      placeholder={content.contactSection.messagePlaceholder}
                       className="w-full p-3.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-2 focus:outline-[var(--accent-primary)] resize-y"
                     />
                   </div>
@@ -425,12 +441,12 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
                       type="submit"
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] text-[var(--accent-contrast)] transition-colors duration-150 cursor-pointer"
                     >
-                      Kirim Pesan
+                      {content.contactSection.submitBtn}
                       <Send className="w-4 h-4" aria-hidden="true" />
                     </button>
 
                     <span className="text-xs text-[var(--text-muted)]">
-                      Terhubung langsung ke WhatsApp
+                      {content.contactSection.directWhatsappNote}
                     </span>
                   </div>
                 </form>
@@ -464,7 +480,7 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
             <span className="hidden sm:inline text-[var(--text-muted)]" aria-hidden="true">
               ·
             </span>
-            <span className="text-xs text-[var(--text-muted)]">{SITE_IDENTITY.copyright}</span>
+            <span className="text-xs text-[var(--text-muted)]">{content.misc.copyright}</span>
           </div>
 
           <div className="flex items-center gap-3">
