@@ -62,8 +62,8 @@ export const SITE_IDENTITY = {
 };
 
 export const HERO_STATS: StatItem[] = [
-  { value: '5+', label: 'Projects Completed' },
-  { value: '4+', label: 'Happy Clients' },
+  { value: '2', label: 'Projects Completed' },
+  { value: '2', label: 'Happy Clients' },
   { value: '1+', label: 'Years Experience' },
   { value: '24h', label: 'Avg. Response Time' },
 ];
@@ -321,10 +321,10 @@ const CONTENT_BY_LANG: Record<'id' | 'en', LocalizedContent> = {
     heroDescription: SITE_IDENTITY.heroDescription,
     roles: SITE_IDENTITY.roles,
     stats: [
-      { value: '5+', label: 'Proyek Selesai' },
-      { value: '4+', label: 'Klien Puas' },
+      { value: '2', label: 'Proyek Selesai' },
+      { value: '2', label: 'Klien Puas' },
       { value: '1+', label: 'Tahun Pengalaman' },
-      { value: '24j', label: 'Rata-rata Respons' },
+      { value: '24 jam', label: 'Rata-rata Respons' },
     ],
     about: ABOUT_CONTENT,
     skillNotes: {

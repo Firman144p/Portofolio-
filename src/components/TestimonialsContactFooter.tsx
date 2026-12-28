@@ -167,7 +167,7 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
                     transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                     className="space-y-8"
                   >
-                    <p className="font-serif-editorial text-xl sm:text-2xl md:text-[26px] text-[var(--text-primary)] leading-relaxed">
+                    <p className="font-display font-semibold text-xl sm:text-2xl md:text-[26px] tracking-tight text-[var(--text-primary)] leading-snug">
                       {currentTestimonial.quote}
                     </p>
 

@@ -240,7 +240,7 @@ export function IntroCurtain({ onRevealStart, onComplete }: IntroCurtainProps) {
               initial={{ y: '100%', opacity: 0 }}
               animate={{ y: '0%', opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.26, ease: EASE_OUT_EXPO }}
-              className="font-serif-editorial text-sm sm:text-base md:text-lg text-blue-400"
+              className="font-display font-semibold tracking-[0.18em] uppercase text-xs sm:text-sm text-blue-400 mt-1"
             >
               {SITE_IDENTITY.role}
             </motion.div>

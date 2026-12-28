@@ -98,7 +98,7 @@ export function HeroSection({
 
               <h1 className="font-display text-[clamp(2.75rem,5.4vw,4.75rem)] font-extrabold leading-[1.02] tracking-tight text-[var(--text-primary)] text-balance">
                 {SITE_IDENTITY.brand}
-                <span className="block font-serif-editorial font-normal text-[clamp(2.25rem,4.5vw,3.9rem)] text-[var(--text-secondary)] mt-1">
+                <span className="block font-display font-bold tracking-tight text-[clamp(2.15rem,4.2vw,3.65rem)] text-[var(--accent-primary)] mt-1.5">
                   {SITE_IDENTITY.role}
                 </span>
               </h1>
