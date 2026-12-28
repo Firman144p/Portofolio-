@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Mail,
   MapPin,
+  MessageCircle,
   Send,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -36,7 +37,9 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
     }
   }, [preselectedService]);
 
-  const currentTestimonial = content.testimonials[activeTestimonial];
+  const safeIndex = activeTestimonial < content.testimonials.length ? activeTestimonial : 0;
+  const currentTestimonial = content.testimonials[safeIndex];
+  const hasMultipleTestimonials = content.testimonials.length > 1;
   const selectedServiceLabel =
     content.serviceOptions.find((opt) => opt.value === layanan)?.label ||
     content.contactSection.waServiceNone;
@@ -95,7 +98,7 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
 
   return (
     <>
-      {/* 05. Testimonials — Editorial Spotlight + Interactive Client Roster */}
+      {/* 05. Testimonials — Editorial Spotlight */}
       <section id="testimonials" className="py-20 md:py-28">
         <div className="max-w-[1200px] mx-auto px-6">
           <RevealSection className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
@@ -112,9 +115,12 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
             </p>
           </RevealSection>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            {/* Left Spotlight Quote Stage */}
-            <RevealSection delay={0.05} className="lg:col-span-7 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-7 sm:p-10 flex flex-col justify-between gap-8">
+          <div className={hasMultipleTestimonials ? 'grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch' : ''}>
+            {/* Left / Full Spotlight Quote Stage */}
+            <RevealSection
+              delay={0.05}
+              className={`${hasMultipleTestimonials ? 'lg:col-span-7' : ''} rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-7 sm:p-10 md:p-12 flex flex-col justify-between gap-8`}
+            >
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3 text-xs">
                   <span className="text-amber-500 tracking-widest" aria-label={content.testimonialsSection.ratingAria}>
@@ -123,105 +129,111 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
                   <span className="font-mono-tabular text-[var(--text-muted)]">5.0 / 5.0</span>
                 </div>
 
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    aria-label={content.testimonialsSection.prevAria}
-                    onClick={() =>
-                      setActiveTestimonial(
-                        (prev) => (prev - 1 + content.testimonials.length) % content.testimonials.length
-                      )
-                    }
-                    className="w-8 h-8 rounded-lg border border-[var(--border-hairline)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
-                  >
-                    <ArrowLeft className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label={content.testimonialsSection.nextAria}
-                    onClick={() =>
-                      setActiveTestimonial((prev) => (prev + 1) % content.testimonials.length)
-                    }
-                    className="w-8 h-8 rounded-lg border border-[var(--border-hairline)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
-                  >
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={`${lang}-${currentTestimonial.name}`}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                  className="space-y-8"
-                >
-                  <p className="font-serif-editorial text-xl sm:text-2xl md:text-[26px] text-[var(--text-primary)] leading-relaxed">
-                    {currentTestimonial.quote}
-                  </p>
-
-                  <div className="pt-6 border-t border-[var(--border-hairline)] flex items-center gap-4">
-                    <div className="w-11 h-11 rounded-full bg-[var(--accent-soft)] border border-[var(--accent-primary)]/30 flex items-center justify-center font-mono-tabular text-xs font-semibold text-[var(--accent-primary)] shrink-0">
-                      {currentTestimonial.initials}
-                    </div>
-                    <div>
-                      <div className="text-base font-semibold text-[var(--text-primary)]">
-                        {currentTestimonial.name}
-                      </div>
-                      <div className="text-xs text-[var(--text-muted)]">{currentTestimonial.role}</div>
-                    </div>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </RevealSection>
-
-            {/* Right Client Selector Roster */}
-            <RevealStaggerGroup
-              staggerDelay={0.07}
-              delayChildren={0.08}
-              className="lg:col-span-5 flex flex-col justify-between gap-3"
-            >
-              {content.testimonials.map((item, idx) => {
-                const isActive = idx === activeTestimonial;
-                return (
-                  <RevealItem key={item.name}>
+                {hasMultipleTestimonials && (
+                  <div className="flex items-center gap-1.5">
                     <button
                       type="button"
-                      onClick={() => setActiveTestimonial(idx)}
-                      className={`w-full text-left p-4 rounded-xl border transition-all duration-150 flex items-center justify-between gap-4 cursor-pointer ${
-                        isActive
-                          ? 'border-[var(--accent-primary)] bg-[var(--surface-elevated)]'
-                          : 'border-[var(--border-hairline)] bg-[var(--surface-elevated)]/50 hover:border-[var(--text-muted)]'
-                      }`}
+                      aria-label={content.testimonialsSection.prevAria}
+                      onClick={() =>
+                        setActiveTestimonial(
+                          (prev) => (prev - 1 + content.testimonials.length) % content.testimonials.length
+                        )
+                      }
+                      className="w-8 h-8 rounded-lg border border-[var(--border-hairline)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                     >
-                      <div className="flex items-center gap-3.5 min-w-0">
-                        <div
-                          className={`w-10 h-10 rounded-full border flex items-center justify-center font-mono-tabular text-xs font-semibold shrink-0 transition-colors ${
-                            isActive
-                              ? 'bg-[var(--accent-primary)] text-white border-transparent'
-                              : 'bg-[var(--surface-subtle)] text-[var(--text-primary)] border-[var(--border-hairline)]'
-                          }`}
-                        >
-                          {item.initials}
-                        </div>
-                        <div className="min-w-0">
-                          <div className="text-sm font-semibold text-[var(--text-primary)] truncate">
-                            {item.name}
-                          </div>
-                          <div className="text-xs text-[var(--text-muted)] truncate">{item.role}</div>
-                        </div>
-                      </div>
-
-                      <span className="font-mono-tabular text-xs text-[var(--text-muted)] shrink-0">
-                        0{idx + 1}
-                      </span>
+                      <ArrowLeft className="w-3.5 h-3.5" />
                     </button>
-                  </RevealItem>
-                );
-              })}
-            </RevealStaggerGroup>
+                    <button
+                      type="button"
+                      aria-label={content.testimonialsSection.nextAria}
+                      onClick={() =>
+                        setActiveTestimonial((prev) => (prev + 1) % content.testimonials.length)
+                      }
+                      className="w-8 h-8 rounded-lg border border-[var(--border-hairline)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                    >
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {currentTestimonial && (
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={`${lang}-${currentTestimonial.name}`}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                    className="space-y-8"
+                  >
+                    <p className="font-serif-editorial text-xl sm:text-2xl md:text-[26px] text-[var(--text-primary)] leading-relaxed">
+                      {currentTestimonial.quote}
+                    </p>
+
+                    <div className="pt-6 border-t border-[var(--border-hairline)] flex items-center gap-4">
+                      <div className="w-11 h-11 rounded-full bg-[var(--accent-soft)] border border-[var(--accent-primary)]/30 flex items-center justify-center font-mono-tabular text-xs font-semibold text-[var(--accent-primary)] shrink-0">
+                        {currentTestimonial.initials}
+                      </div>
+                      <div>
+                        <div className="text-base font-semibold text-[var(--text-primary)]">
+                          {currentTestimonial.name}
+                        </div>
+                        <div className="text-xs text-[var(--text-muted)]">{currentTestimonial.role}</div>
+                      </div>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              )}
+            </RevealSection>
+
+            {/* Right Client Selector Roster (only when multiple testimonials exist) */}
+            {hasMultipleTestimonials && (
+              <RevealStaggerGroup
+                staggerDelay={0.07}
+                delayChildren={0.08}
+                className="lg:col-span-5 flex flex-col justify-between gap-3"
+              >
+                {content.testimonials.map((item, idx) => {
+                  const isActive = idx === safeIndex;
+                  return (
+                    <RevealItem key={item.name}>
+                      <button
+                        type="button"
+                        onClick={() => setActiveTestimonial(idx)}
+                        className={`w-full text-left p-4 rounded-xl border transition-all duration-150 flex items-center justify-between gap-4 cursor-pointer ${
+                          isActive
+                            ? 'border-[var(--accent-primary)] bg-[var(--surface-elevated)]'
+                            : 'border-[var(--border-hairline)] bg-[var(--surface-elevated)]/50 hover:border-[var(--text-muted)]'
+                        }`}
+                      >
+                        <div className="flex items-center gap-3.5 min-w-0">
+                          <div
+                            className={`w-10 h-10 rounded-full border flex items-center justify-center font-mono-tabular text-xs font-semibold shrink-0 transition-colors ${
+                              isActive
+                                ? 'bg-[var(--accent-primary)] text-white border-transparent'
+                                : 'bg-[var(--surface-subtle)] text-[var(--text-primary)] border-[var(--border-hairline)]'
+                            }`}
+                          >
+                            {item.initials}
+                          </div>
+                          <div className="min-w-0">
+                            <div className="text-sm font-semibold text-[var(--text-primary)] truncate">
+                              {item.name}
+                            </div>
+                            <div className="text-xs text-[var(--text-muted)] truncate">{item.role}</div>
+                          </div>
+                        </div>
+
+                        <span className="font-mono-tabular text-xs text-[var(--text-muted)] shrink-0">
+                          0{idx + 1}
+                        </span>
+                      </button>
+                    </RevealItem>
+                  );
+                })}
+              </RevealStaggerGroup>
+            )}
           </div>
         </div>
       </section>
@@ -262,6 +274,25 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
                       <div className="text-xs text-[var(--text-muted)]">Email</div>
                       <div className="text-sm font-medium text-[var(--text-primary)] truncate">
                         {SITE_IDENTITY.email}
+                      </div>
+                    </div>
+                  </a>
+                </RevealItem>
+
+                <RevealItem>
+                  <a
+                    href={SITE_IDENTITY.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-canvas)] flex items-center gap-4 hover:border-[var(--accent-primary)] transition-colors duration-150"
+                  >
+                    <div className="w-10 h-10 rounded-lg bg-[var(--surface-subtle)] flex items-center justify-center text-[var(--accent-primary)] shrink-0">
+                      <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs text-[var(--text-muted)]">WhatsApp</div>
+                      <div className="text-sm font-medium text-[var(--text-primary)] truncate font-mono-tabular">
+                        {SITE_IDENTITY.whatsappNumber}
                       </div>
                     </div>
                   </a>

@@ -16,12 +16,17 @@ export function PortfolioSection({ selectedProjectId, onSelectProjectId }: Portf
   const content = getPortfolioContent(lang);
   const [activeFilter, setActiveFilter] = useState<'all' | ProjectCategory>('all');
 
-  const filters: { id: 'all' | ProjectCategory; label: string }[] = [
-    { id: 'all', label: content.portfolioSection.filters.all },
-    { id: 'medical', label: content.portfolioSection.filters.medical },
-    { id: 'business', label: content.portfolioSection.filters.business },
-    { id: 'landing', label: content.portfolioSection.filters.landing },
-  ];
+  const filters = useMemo(() => {
+    const activeCategories = new Set(content.projects.map((p) => p.category));
+    const allFilters: { id: 'all' | ProjectCategory; label: string }[] = [
+      { id: 'all', label: content.portfolioSection.filters.all },
+      { id: 'medical', label: content.portfolioSection.filters.medical },
+      { id: 'webapp', label: content.portfolioSection.filters.webapp },
+      { id: 'business', label: content.portfolioSection.filters.business },
+      { id: 'landing', label: content.portfolioSection.filters.landing },
+    ];
+    return allFilters.filter((f) => f.id === 'all' || activeCategories.has(f.id));
+  }, [content.projects, content.portfolioSection.filters]);
 
   const visibleProjects = useMemo(() => {
     if (activeFilter === 'all') return content.projects;
@@ -99,13 +104,15 @@ export function PortfolioSection({ selectedProjectId, onSelectProjectId }: Portf
             className={
               visibleProjects.length === 1
                 ? 'grid grid-cols-1'
-                : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
+                : visibleProjects.length === 2
+                  ? 'grid grid-cols-1 md:grid-cols-2 gap-6'
+                  : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
             }
           >
             <AnimatePresence mode="popLayout">
               {visibleProjects.map((project, index) => {
                 const isSingle = visibleProjects.length === 1;
-                const isLead = activeFilter === 'all' && index === 0;
+                const isLead = visibleProjects.length >= 3 && activeFilter === 'all' && index === 0;
                 return (
                   <motion.article
                     layout

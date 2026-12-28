@@ -1,4 +1,4 @@
-export type ProjectCategory = 'medical' | 'business' | 'landing';
+export type ProjectCategory = 'medical' | 'webapp' | 'business' | 'landing';
 
 export interface ProjectItem {
   id: number;
@@ -9,6 +9,8 @@ export interface ProjectItem {
   techs: string[];
   liveUrl: string;
   domainHost: string;
+  desktopImage?: string;
+  mobileImage?: string;
 }
 
 export interface ServiceItem {
@@ -48,7 +50,7 @@ export const SITE_IDENTITY = {
   heroDescription:
     'Menciptakan website yang tidak hanya indah, tapi juga fungsional dan berperforma tinggi. Solusi digital terbaik untuk bisnis kamu.',
   whatsappUrl: 'https://wa.me/6287811631739',
-  whatsappNumber: '6287811631739',
+  whatsappNumber: '087811631739',
   email: 'firmanpratama144p@gmail.com',
   instagramHandle: '@f1rmnprtama',
   instagramUrl: 'https://www.instagram.com/f1rmnprtama/',
@@ -150,6 +152,21 @@ export const PROJECTS: ProjectItem[] = [
     techs: ['HTML', 'CSS', 'JavaScript'],
     liveUrl: 'https://madesenawadental.netlify.app',
     domainHost: 'madesenawadental.netlify.app',
+    desktopImage: '/projects/madesenawa-desktop.png',
+    mobileImage: '/projects/madesenawa-mobile.png',
+  },
+  {
+    id: 2,
+    category: 'webapp',
+    categoryLabel: 'Web App',
+    name: 'UNG Find',
+    description:
+      'Aplikasi web layanan barang hilang dan temuan untuk kampus Universitas Negeri Gorontalo tanpa login — dilengkapi laporan cepat, pantau klaim, dan chat pemilik.',
+    techs: ['React', 'Vite', 'Supabase'],
+    liveUrl: 'https://ungfind.netlify.app',
+    domainHost: 'ungfind.netlify.app',
+    desktopImage: '/projects/ungfind-desktop.png',
+    mobileImage: '/projects/ungfind-mobile.png',
   },
 ];
 
@@ -160,27 +177,6 @@ export const TESTIMONIALS: TestimonialItem[] = [
     role: 'Madesenawadental Clinic',
     quote:
       '"Firman sangat profesional dan cepat dalam mengerjakan website klinik kami. Hasilnya melebihi ekspektasi, desainnya bersih dan mudah digunakan oleh pasien kami."',
-  },
-  {
-    initials: 'AR',
-    name: 'Andi Rahman',
-    role: 'Pemilik Toko Online',
-    quote:
-      '"Landing page yang dibuat Firman benar-benar meningkatkan penjualan kami. Responsif, cepat, dan konversinya bagus. Sangat recommend!"',
-  },
-  {
-    initials: 'SR',
-    name: 'Siti Rahma',
-    role: 'Owner CV Berkah Jaya',
-    quote:
-      '"Komunikasinya lancar, revisi responsif, dan hasil akhirnya sangat memuaskan. Website bisnis kami sekarang terlihat jauh lebih profesional."',
-  },
-  {
-    initials: 'BK',
-    name: 'Budi Kusuma',
-    role: 'Founder StartupKu',
-    quote:
-      '"Firman sangat memahami kebutuhan klien. Website yang dibuatnya tidak hanya cantik tapi juga cepat dan mudah di-maintain. Worth every penny!"',
   },
 ];
 
@@ -264,6 +260,7 @@ export interface LocalizedContent {
     filters: {
       all: string;
       medical: string;
+      webapp: string;
       business: string;
       landing: string;
     };
@@ -410,6 +407,7 @@ const CONTENT_BY_LANG: Record<'id' | 'en', LocalizedContent> = {
       filters: {
         all: 'Semua',
         medical: 'Medis',
+        webapp: 'Web App',
         business: 'Bisnis',
         landing: 'Landing Page',
       },
@@ -446,7 +444,7 @@ const CONTENT_BY_LANG: Record<'id' | 'en', LocalizedContent> = {
       messageLabel: 'Pesan',
       messagePlaceholder: 'Ceritakan project atau kebutuhan kamu...',
       submitBtn: 'Kirim Pesan',
-      directWhatsappNote: 'Terhubung langsung ke WhatsApp',
+      directWhatsappNote: 'Terhubung langsung ke WhatsApp · 087811631739',
       errorRequired: 'Mohon isi nama lengkap, email, dan pesan terlebih dahulu.',
       errorEmail: 'Mohon masukkan alamat email yang valid.',
       waHeading: 'Pesan dari Portfolio Website',
@@ -545,6 +543,21 @@ const CONTENT_BY_LANG: Record<'id' | 'en', LocalizedContent> = {
         techs: ['HTML', 'CSS', 'JavaScript'],
         liveUrl: 'https://madesenawadental.netlify.app',
         domainHost: 'madesenawadental.netlify.app',
+        desktopImage: '/projects/madesenawa-desktop.png',
+        mobileImage: '/projects/madesenawa-mobile.png',
+      },
+      {
+        id: 2,
+        category: 'webapp',
+        categoryLabel: 'Web App',
+        name: 'UNG Find',
+        description:
+          'A no-login campus lost-and-found web application for Universitas Negeri Gorontalo featuring instant reporting, claim tracking, and owner chat.',
+        techs: ['React', 'Vite', 'Supabase'],
+        liveUrl: 'https://ungfind.netlify.app',
+        domainHost: 'ungfind.netlify.app',
+        desktopImage: '/projects/ungfind-desktop.png',
+        mobileImage: '/projects/ungfind-mobile.png',
       },
     ],
     testimonials: [
@@ -554,27 +567,6 @@ const CONTENT_BY_LANG: Record<'id' | 'en', LocalizedContent> = {
         role: 'Madesenawadental Clinic',
         quote:
           '"Firman was very professional and fast in building our clinic website. The result exceeded expectations — clean design and easy for our patients to use."',
-      },
-      {
-        initials: 'AR',
-        name: 'Andi Rahman',
-        role: 'Online Store Owner',
-        quote:
-          '"The landing page Firman built genuinely boosted our sales. Responsive, fast, and converts really well. Highly recommended!"',
-      },
-      {
-        initials: 'SR',
-        name: 'Siti Rahma',
-        role: 'Owner, CV Berkah Jaya',
-        quote:
-          '"Smooth communication, responsive revisions, and a very satisfying final result. Our business website looks far more professional now."',
-      },
-      {
-        initials: 'BK',
-        name: 'Budi Kusuma',
-        role: 'Founder, StartupKu',
-        quote:
-          '"Firman truly understands client needs. The website he built is not only polished, it is also fast and easy to maintain. Worth every penny!"',
       },
     ],
     serviceOptions: [
@@ -635,6 +627,7 @@ const CONTENT_BY_LANG: Record<'id' | 'en', LocalizedContent> = {
       filters: {
         all: 'All',
         medical: 'Medical',
+        webapp: 'Web App',
         business: 'Business',
         landing: 'Landing Page',
       },
@@ -671,7 +664,7 @@ const CONTENT_BY_LANG: Record<'id' | 'en', LocalizedContent> = {
       messageLabel: 'Message',
       messagePlaceholder: 'Tell me about your project or needs...',
       submitBtn: 'Send Message',
-      directWhatsappNote: 'Connects directly to WhatsApp',
+      directWhatsappNote: 'Connects directly to WhatsApp · 087811631739',
       errorRequired: 'Please enter your full name, email, and message first.',
       errorEmail: 'Please enter a valid email address.',
       waHeading: 'Message from Portfolio Website',

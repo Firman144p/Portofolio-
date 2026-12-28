@@ -45,15 +45,6 @@ export function AboutServicesTech({ onSelectServiceInquiry }: AboutServicesTechP
               <p className="text-base text-[var(--text-secondary)] leading-relaxed">
                 {content.about.subtitle}
               </p>
-
-              <blockquote className="mt-6 p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-elevated)] space-y-3">
-                <span className="font-serif-editorial text-3xl leading-none text-[var(--accent-primary)] block" aria-hidden="true">
-                  “
-                </span>
-                <p className="font-serif-editorial text-lg text-[var(--text-primary)] leading-relaxed">
-                  {content.about.quote}
-                </p>
-              </blockquote>
             </RevealSection>
 
             <RevealSection delay={0.08} className="lg:col-span-7 space-y-10">

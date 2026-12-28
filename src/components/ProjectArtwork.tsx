@@ -120,11 +120,11 @@ export function ProjectArtwork({
       mobileBg: '#0c1c32',
     },
     2: {
-      canvas: 'linear-gradient(145deg, #0b241c 0%, #071612 100%)',
-      frame: '#113428',
-      accent: '#34d399',
-      soft: 'rgba(52, 211, 153, 0.14)',
-      mobileBg: '#0d281f',
+      canvas: 'linear-gradient(145deg, #003554 0%, #001f33 100%)',
+      frame: '#004369',
+      accent: '#38bdf8',
+      soft: 'rgba(56, 189, 248, 0.14)',
+      mobileBg: '#00324f',
     },
     3: {
       canvas: 'linear-gradient(145deg, #161430 0%, #0b0a1a 100%)',
@@ -174,10 +174,10 @@ export function ProjectArtwork({
 
       {/* Desktop Browser Mockup */}
       <div
-        className="absolute left-4 sm:left-6 right-12 sm:right-20 top-5 bottom-0 rounded-t-xl border border-white/15 overflow-hidden shadow-2xl transition-transform duration-300 group-hover:-translate-y-1"
+        className="absolute left-4 sm:left-6 right-12 sm:right-20 top-5 bottom-0 rounded-t-xl border border-white/15 overflow-hidden shadow-2xl transition-transform duration-300 group-hover:-translate-y-1 flex flex-col"
         style={{ backgroundColor: p.frame }}
       >
-        <div className="flex items-center justify-between px-3.5 py-2 border-b border-white/10 bg-black/30">
+        <div className="flex items-center justify-between px-3.5 py-2 border-b border-white/10 bg-black/30 shrink-0">
           <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-white/25" />
             <span className="w-2 h-2 rounded-full bg-white/25" />
@@ -189,171 +189,58 @@ export function ProjectArtwork({
           <span className="w-4" />
         </div>
 
-        <div className="p-4 space-y-3">
-          {project.id === 1 && (
-            <>
-              <div className="flex items-start justify-between gap-3">
-                <div className="space-y-1">
-                  <div className="font-mono-tabular text-[9px] uppercase tracking-wider" style={{ color: p.accent }}>
-                    Klinik Gigi · dr. Made Senawa
-                  </div>
-                  <div className="text-sm font-semibold text-white">Senyum Sehat &amp; Estetik</div>
+        {project.desktopImage ? (
+          <div className="relative flex-1 min-h-0 overflow-hidden bg-white">
+            <img
+              src={project.desktopImage}
+              alt={`${project.name} desktop preview`}
+              loading="lazy"
+              className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+            />
+          </div>
+        ) : (
+          <div className="p-4 space-y-3">
+            <div className="flex items-start justify-between gap-3">
+              <div className="space-y-1">
+                <div className="font-mono-tabular text-[9px] uppercase tracking-wider" style={{ color: p.accent }}>
+                  {project.categoryLabel}
                 </div>
-                <span
-                  className="px-2.5 py-1 rounded-md text-[10px] font-semibold shrink-0"
-                  style={{ backgroundColor: p.accent, color: '#07111f' }}
-                >
-                  Buat Janji
-                </span>
+                <div className="text-sm font-semibold text-white">{project.name}</div>
               </div>
-              <div className="grid grid-cols-3 gap-2">
-                {['Profil Dokter', 'Perawatan Gigi', 'Galeri Klinik'].map((label) => (
-                  <div key={label} className="rounded-lg bg-white/5 border border-white/10 p-2.5">
-                    <div className="w-4 h-1 rounded mb-1.5" style={{ backgroundColor: p.accent }} />
-                    <div className="text-[10px] font-medium text-white/90 leading-tight">{label}</div>
-                    <div className="w-4/5 h-1 rounded bg-white/15 mt-1.5" />
-                  </div>
-                ))}
-              </div>
-            </>
-          )}
-
-          {project.id === 2 && (
-            <>
-              <div className="flex items-center justify-between">
-                <div>
-                  <div className="font-mono-tabular text-[9px]" style={{ color: p.accent }}>
-                    KATALOG PRODUK
-                  </div>
-                  <div className="text-sm font-semibold text-white">Toko Online Berkah</div>
-                </div>
-                <div className="px-2 py-1 rounded bg-white/10 font-mono-tabular text-[10px] text-white/85">
-                  Keranjang (3)
-                </div>
-              </div>
-              <div className="grid grid-cols-3 gap-2">
-                {['Produk A', 'Produk B', 'Produk C'].map((prod, i) => (
-                  <div key={prod} className="rounded-lg bg-white/5 border border-white/10 p-2 space-y-1.5">
-                    <div className="h-10 rounded bg-white/10 flex items-center justify-center">
-                      <span className="font-mono-tabular text-[9px] text-white/45">0{i + 1}</span>
-                    </div>
-                    <div className="text-[10px] font-medium text-white/85">{prod}</div>
-                    <div className="h-1.5 w-2/3 rounded" style={{ backgroundColor: p.accent }} />
-                  </div>
-                ))}
-              </div>
-            </>
-          )}
-
-          {project.id === 3 && (
-            <>
-              <div className="flex items-center justify-between">
-                <div className="text-sm font-semibold text-white">Vertexa Platform</div>
-                <span className="px-2 py-0.5 rounded text-[9px] font-semibold bg-white/10 text-white/80">
-                  Mulai Sekarang
-                </span>
-              </div>
-              <div className="rounded-lg bg-white/5 border border-white/10 p-3 grid grid-cols-5 gap-3 items-center">
-                <div className="col-span-3 space-y-1.5">
-                  <div className="h-2.5 w-4/5 rounded bg-white/85" />
-                  <div className="h-1.5 w-full rounded bg-white/25" />
-                  <div className="h-1.5 w-3/4 rounded bg-white/20" />
-                  <div className="pt-1 flex gap-1.5">
-                    <span className="h-4 w-14 rounded" style={{ backgroundColor: p.accent }} />
-                    <span className="h-4 w-12 rounded bg-white/10" />
-                  </div>
-                </div>
-                <div className="col-span-2 h-16 rounded-md border border-white/10 bg-black/25 p-2 flex items-end gap-1">
-                  {[35, 60, 48, 82, 95].map((h, i) => (
-                    <div
-                      key={i}
-                      className="flex-1 rounded-t"
-                      style={{ height: `${h}%`, backgroundColor: i === 4 ? p.accent : 'rgba(255,255,255,0.22)' }}
-                    />
-                  ))}
-                </div>
-              </div>
-            </>
-          )}
-
-          {project.id === 4 && (
-            <>
-              <div className="flex items-center justify-between">
-                <div>
-                  <div className="font-mono-tabular text-[9px]" style={{ color: p.accent }}>
-                    COMPANY PROFILE
-                  </div>
-                  <div className="text-sm font-semibold text-white">Konstruksi &amp; Kontraktor</div>
-                </div>
-                <span className="font-mono-tabular text-[10px] text-white/60">Tim · Proyek</span>
-              </div>
-              <div className="grid grid-cols-2 gap-2.5">
-                <div className="rounded-lg bg-white/5 border border-white/10 p-2.5 space-y-1.5">
-                  <div className="text-[10px] font-semibold text-white/90">Portofolio Proyek</div>
-                  <div className="h-1.5 w-full rounded bg-white/20" />
-                  <div className="h-1.5 w-3/4 rounded bg-white/15" />
-                  <div className="h-1 w-1/2 rounded" style={{ backgroundColor: p.accent }} />
-                </div>
-                <div className="rounded-lg bg-white/5 border border-white/10 p-2.5 space-y-1.5">
-                  <div className="text-[10px] font-semibold text-white/90">Profil Tim Ahli</div>
-                  <div className="h-1.5 w-full rounded bg-white/20" />
-                  <div className="h-1.5 w-2/3 rounded bg-white/15" />
-                  <div className="h-1 w-1/2 rounded" style={{ backgroundColor: p.accent }} />
-                </div>
-              </div>
-            </>
-          )}
-
-          {project.id === 5 && (
-            <>
-              <div className="flex items-center justify-between">
-                <div className="text-sm font-semibold text-white">Aurum Launch</div>
-                <span className="font-mono-tabular text-[10px]" style={{ color: p.accent }}>
-                  Waitlist Open
-                </span>
-              </div>
-              <div className="grid grid-cols-4 gap-1.5">
-                {[
-                  ['04', 'Hari'],
-                  ['18', 'Jam'],
-                  ['42', 'Menit'],
-                  ['09', 'Detik'],
-                ].map(([val, unit]) => (
-                  <div key={unit} className="rounded-md bg-white/5 border border-white/10 py-1.5 text-center">
-                    <div className="font-mono-tabular text-xs font-semibold text-white">{val}</div>
-                    <div className="text-[8px] text-white/50">{unit}</div>
-                  </div>
-                ))}
-              </div>
-              <div className="h-7 rounded-md bg-white/5 border border-white/15 px-2.5 flex items-center justify-between">
-                <span className="text-[10px] text-white/45">Daftar akses awal...</span>
-                <span className="px-2 py-0.5 rounded text-[9px] font-semibold text-[#081317]" style={{ backgroundColor: p.accent }}>
-                  Join
-                </span>
-              </div>
-            </>
-          )}
-        </div>
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* Overlapping Mobile Responsive Frame (Signals UI/UX craft immediately) */}
+      {/* Overlapping Mobile Responsive Frame */}
       <div
         className="hidden sm:flex flex-col absolute right-4 top-10 bottom-0 w-28 rounded-t-2xl border border-white/20 overflow-hidden shadow-2xl transition-transform duration-300 group-hover:-translate-y-2"
         style={{ backgroundColor: p.mobileBg }}
       >
-        <div className="h-3.5 flex items-center justify-center border-b border-white/10 bg-black/35">
+        <div className="h-3.5 flex items-center justify-center border-b border-white/10 bg-black/35 shrink-0">
           <span className="w-7 h-1 rounded-full bg-white/25" />
         </div>
-        <div className="p-2.5 space-y-2 flex-1">
-          <div className="w-10 h-1.5 rounded" style={{ backgroundColor: p.accent }} />
-          <div className="w-full h-2 rounded bg-white/80" />
-          <div className="w-4/5 h-1.5 rounded bg-white/25" />
-          <div className="mt-2 rounded-md p-1.5 border border-white/10" style={{ backgroundColor: p.soft }}>
-            <div className="w-full h-7 rounded bg-white/10 mb-1.5" />
-            <div className="w-3/4 h-1 rounded bg-white/35" />
+        {project.mobileImage ? (
+          <div className="relative flex-1 min-h-0 overflow-hidden bg-white">
+            <img
+              src={project.mobileImage}
+              alt={`${project.name} mobile preview`}
+              loading="lazy"
+              className="w-full h-full object-cover object-top"
+            />
           </div>
-          <div className="w-full h-5 rounded" style={{ backgroundColor: p.accent }} />
-        </div>
+        ) : (
+          <div className="p-2.5 space-y-2 flex-1">
+            <div className="w-10 h-1.5 rounded" style={{ backgroundColor: p.accent }} />
+            <div className="w-full h-2 rounded bg-white/80" />
+            <div className="w-4/5 h-1.5 rounded bg-white/25" />
+            <div className="mt-2 rounded-md p-1.5 border border-white/10" style={{ backgroundColor: p.soft }}>
+              <div className="w-full h-7 rounded bg-white/10 mb-1.5" />
+              <div className="w-3/4 h-1 rounded bg-white/35" />
+            </div>
+            <div className="w-full h-5 rounded" style={{ backgroundColor: p.accent }} />
+          </div>
+        )}
       </div>
     </div>
   );
