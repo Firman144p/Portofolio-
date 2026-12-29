@@ -347,15 +347,45 @@ export function ServiceBlueprintVisual({ index }: { index: string }) {
     case '06':
     default:
       return (
-        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-canvas)] p-4 space-y-2.5">
+        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-canvas)] p-4 space-y-3">
           <div className="flex items-center justify-between text-[11px] font-mono-tabular text-[var(--text-muted)]">
             <span>Fluid Breakpoints</span>
             <span className="text-[var(--accent-primary)]">Mobile · Tablet · Desktop</span>
           </div>
-          <div className="flex items-end gap-2">
-            <div className="w-8 h-12 rounded border border-[var(--border-hairline)] bg-[var(--surface-elevated)]" />
-            <div className="w-14 h-14 rounded border border-[var(--border-hairline)] bg-[var(--surface-elevated)]" />
-            <div className="flex-1 h-16 rounded border border-[var(--accent-primary)] bg-[var(--accent-soft)]" />
+          <div className="grid grid-cols-12 gap-2.5 items-end">
+            {/* Mobile */}
+            <div className="col-span-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-2 space-y-1.5">
+              <div className="flex items-center justify-between text-[10px] font-mono-tabular text-[var(--text-muted)]">
+                <span>Mobile</span>
+                <span>1-col</span>
+              </div>
+              <div className="h-1.5 w-2/3 rounded bg-[var(--accent-primary)]" />
+              <div className="h-2.5 rounded bg-[var(--surface-subtle)]" />
+              <div className="h-2.5 rounded bg-[var(--surface-subtle)]" />
+            </div>
+            {/* Tablet */}
+            <div className="col-span-4 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-2 space-y-1.5">
+              <div className="flex items-center justify-between text-[10px] font-mono-tabular text-[var(--text-muted)]">
+                <span>Tablet</span>
+                <span>2-col</span>
+              </div>
+              <div className="h-1.5 w-1/2 rounded bg-[var(--accent-primary)]" />
+              <div className="grid grid-cols-2 gap-1">
+                <div className="h-6 rounded bg-[var(--surface-subtle)]" />
+                <div className="h-6 rounded bg-[var(--surface-subtle)]" />
+              </div>
+            </div>
+            {/* Desktop */}
+            <div className="col-span-5 rounded-lg border border-[var(--accent-primary)]/50 bg-[var(--accent-soft)] p-2 space-y-1.5">
+              <div className="flex items-center justify-between text-[10px] font-mono-tabular text-[var(--accent-primary)] font-semibold">
+                <span>Desktop</span>
+                <span>12-col</span>
+              </div>
+              <div className="grid grid-cols-3 gap-1">
+                <div className="col-span-2 h-8 rounded bg-[var(--surface-elevated)] border border-[var(--border-hairline)]" />
+                <div className="col-span-1 h-8 rounded bg-[var(--accent-primary)]/25 border border-[var(--accent-primary)]/40" />
+              </div>
+            </div>
           </div>
         </div>
       );

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Play } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { getPortfolioContent, SKILLS } from '../data/portfolioData';
 import { useLanguage } from '../context/LanguageContext';
@@ -13,14 +13,18 @@ const SERVICE_INDEX_TO_OPTION_VALUE: Record<string, string> = {
   '03': 'Landing Page',
   '04': 'Website Bisnis',
   '05': 'Website Klinik/Medis',
-  '06': 'Lainnya',
+  '06': 'Responsive Design',
 };
 
 interface AboutServicesTechProps {
   onSelectServiceInquiry?: (serviceValue: string) => void;
+  onOpenIntroVideo?: () => void;
 }
 
-export function AboutServicesTech({ onSelectServiceInquiry }: AboutServicesTechProps) {
+export function AboutServicesTech({
+  onSelectServiceInquiry,
+  onOpenIntroVideo,
+}: AboutServicesTechProps) {
   const { lang } = useLanguage();
   const content = getPortfolioContent(lang);
 
@@ -45,6 +49,41 @@ export function AboutServicesTech({ onSelectServiceInquiry }: AboutServicesTechP
               <p className="text-base text-[var(--text-secondary)] leading-relaxed">
                 {content.about.subtitle}
               </p>
+
+              {onOpenIntroVideo && (
+                <button
+                  type="button"
+                  onClick={onOpenIntroVideo}
+                  className="group w-full text-left rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-elevated)] overflow-hidden hover:border-[var(--accent-primary)] transition-colors duration-200 cursor-pointer"
+                >
+                  <div className="relative aspect-video bg-[#07080B] overflow-hidden">
+                    <img
+                      src="/intro-poster.jpg"
+                      alt={content.aboutSection.videoTitle}
+                      loading="lazy"
+                      className="w-full h-full object-cover opacity-90 group-hover:scale-[1.03] transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-center justify-center">
+                      <span className="w-14 h-14 rounded-full bg-[var(--accent-primary)] text-white flex items-center justify-center shadow-xl shadow-blue-500/30 group-hover:scale-105 transition-transform duration-200">
+                        <Play className="w-5 h-5 fill-current ml-0.5" aria-hidden="true" />
+                      </span>
+                    </div>
+                  </div>
+                  <div className="px-4 py-3 flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="text-sm font-semibold text-[var(--text-primary)] truncate">
+                        {content.aboutSection.videoTitle}
+                      </div>
+                      <div className="text-xs text-[var(--text-muted)] truncate">
+                        {content.aboutSection.videoSubtitle}
+                      </div>
+                    </div>
+                    <span className="font-mono-tabular text-xs font-semibold text-[var(--accent-primary)] shrink-0">
+                      HD · 00:31
+                    </span>
+                  </div>
+                </button>
+              )}
             </RevealSection>
 
             <RevealSection delay={0.08} className="lg:col-span-7 space-y-10">

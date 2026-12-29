@@ -14,6 +14,7 @@ import { SectionSeparator } from './components/SectionSeparator';
 import { SocialSidebar } from './components/SocialSidebar';
 import { BackToTopButton } from './components/BackToTopButton';
 import { IntroCurtain } from './components/IntroCurtain';
+import { IntroVideoModal } from './components/IntroVideoModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { LanguageProvider } from './context/LanguageContext';
 
@@ -37,6 +38,7 @@ function writeStoredTheme(isDark: boolean): void {
 export default function App() {
   const [isDark, setIsDark] = useState<boolean>(readStoredTheme);
   const [selectedProjectId, setSelectedProjectId] = useState<number | null>(null);
+  const [isIntroVideoOpen, setIsIntroVideoOpen] = useState<boolean>(false);
   const [preselectedService, setPreselectedService] = useState<string>('');
   const [introRevealed, setIntroRevealed] = useState<boolean>(false);
   const [introComplete, setIntroComplete] = useState<boolean>(false);
@@ -63,6 +65,7 @@ export default function App() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setSelectedProjectId(null);
+        setIsIntroVideoOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -70,11 +73,11 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = selectedProjectId !== null ? 'hidden' : '';
+    document.body.style.overflow = selectedProjectId !== null || isIntroVideoOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
-  }, [selectedProjectId]);
+  }, [selectedProjectId, isIntroVideoOpen]);
 
   const handleOpenProjectById = (id: number) => {
     setSelectedProjectId(id);
@@ -98,10 +101,14 @@ export default function App() {
               isDark={isDark}
               onToggleTheme={() => setIsDark((prev) => !prev)}
               onOpenProject={handleOpenProjectById}
+              onOpenIntroVideo={() => setIsIntroVideoOpen(true)}
               introRevealed={introRevealed}
             />
             <SectionSeparator variant="accent" />
-            <AboutServicesTech onSelectServiceInquiry={setPreselectedService} />
+            <AboutServicesTech
+              onSelectServiceInquiry={setPreselectedService}
+              onOpenIntroVideo={() => setIsIntroVideoOpen(true)}
+            />
             <SectionSeparator variant="accent" />
             <PortfolioSection
               selectedProjectId={selectedProjectId}
@@ -110,6 +117,10 @@ export default function App() {
             <SectionSeparator variant="accent" />
             <TestimonialsContactFooter preselectedService={preselectedService} />
           </main>
+          <IntroVideoModal
+            isOpen={isIntroVideoOpen}
+            onClose={() => setIsIntroVideoOpen(false)}
+          />
           <BackToTopButton />
         </div>
       </LanguageProvider>

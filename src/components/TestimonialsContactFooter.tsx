@@ -6,7 +6,6 @@ import {
   CheckCircle2,
   Mail,
   MapPin,
-  MessageCircle,
   Send,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -281,25 +280,6 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
 
                 <RevealItem>
                   <a
-                    href={SITE_IDENTITY.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-canvas)] flex items-center gap-4 hover:border-[var(--accent-primary)] transition-colors duration-150"
-                  >
-                    <div className="w-10 h-10 rounded-lg bg-[var(--surface-subtle)] flex items-center justify-center text-[var(--accent-primary)] shrink-0">
-                      <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-xs text-[var(--text-muted)]">WhatsApp</div>
-                      <div className="text-sm font-medium text-[var(--text-primary)] truncate font-mono-tabular">
-                        {SITE_IDENTITY.whatsappNumber}
-                      </div>
-                    </div>
-                  </a>
-                </RevealItem>
-
-                <RevealItem>
-                  <a
                     href={SITE_IDENTITY.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -475,10 +455,6 @@ export function TestimonialsContactFooter({ preselectedService }: TestimonialsCo
                       {content.contactSection.submitBtn}
                       <Send className="w-4 h-4" aria-hidden="true" />
                     </button>
-
-                    <span className="text-xs text-[var(--text-muted)]">
-                      {content.contactSection.directWhatsappNote}
-                    </span>
                   </div>
                 </form>
               )}

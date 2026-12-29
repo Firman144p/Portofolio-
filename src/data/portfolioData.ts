@@ -186,6 +186,7 @@ export const SERVICE_OPTIONS: string[] = [
   'Website Bisnis',
   'Website Klinik/Medis',
   'UI/UX Design',
+  'Responsive Design',
   'Lainnya',
 ];
 
@@ -235,11 +236,14 @@ export interface LocalizedContent {
     nextProject: string;
     viewCaseStudy: string;
     liveDemo: string;
+    watchIntro: string;
   };
   aboutSection: {
     eyebrow: string;
     competencies: string;
     competenciesHint: string;
+    videoTitle: string;
+    videoSubtitle: string;
   };
   servicesSection: {
     eyebrow: string;
@@ -313,6 +317,9 @@ export interface LocalizedContent {
     backToTopTitle: string;
     socialSidebarAria: string;
     copyright: string;
+    videoModalTitle: string;
+    downloadVideo: string;
+    closeVideoAria: string;
   };
 }
 
@@ -355,6 +362,7 @@ const CONTENT_BY_LANG: Record<'id' | 'en', LocalizedContent> = {
       { value: 'Website Bisnis', label: 'Website Bisnis' },
       { value: 'Website Klinik/Medis', label: 'Website Klinik/Medis' },
       { value: 'UI/UX Design', label: 'UI/UX Design' },
+      { value: 'Responsive Design', label: 'Responsive Design' },
       { value: 'Lainnya', label: 'Lainnya' },
     ],
     nav: {
@@ -382,11 +390,14 @@ const CONTENT_BY_LANG: Record<'id' | 'en', LocalizedContent> = {
       nextProject: 'Proyek berikutnya',
       viewCaseStudy: 'Lihat Studi Kasus',
       liveDemo: 'Live Demo',
+      watchIntro: 'Video Intro',
     },
     aboutSection: {
       eyebrow: '01. Tentang Saya',
       competencies: 'Kompetensi Utama',
       competenciesHint: 'Pilih keahlian untuk melihat fokus implementasi',
+      videoTitle: 'Video Perkenalan',
+      videoSubtitle: 'Profil, layanan & karya nyata (00:31)',
     },
     servicesSection: {
       eyebrow: '02. Layanan',
@@ -460,6 +471,9 @@ const CONTENT_BY_LANG: Record<'id' | 'en', LocalizedContent> = {
       backToTopTitle: 'Kembali ke Atas',
       socialSidebarAria: 'Sidebar Media Sosial',
       copyright: '© 2025 Firman Pratama. Hak cipta dilindungi.',
+      videoModalTitle: 'Video Perkenalan — Firman Pratama',
+      downloadVideo: 'Unduh MP4',
+      closeVideoAria: 'Tutup video perkenalan',
     },
   },
   en: {
@@ -575,6 +589,7 @@ const CONTENT_BY_LANG: Record<'id' | 'en', LocalizedContent> = {
       { value: 'Website Bisnis', label: 'Business Website' },
       { value: 'Website Klinik/Medis', label: 'Clinic & Medical Website' },
       { value: 'UI/UX Design', label: 'UI/UX Design' },
+      { value: 'Responsive Design', label: 'Responsive Design' },
       { value: 'Lainnya', label: 'Other' },
     ],
     nav: {
@@ -602,11 +617,14 @@ const CONTENT_BY_LANG: Record<'id' | 'en', LocalizedContent> = {
       nextProject: 'Next project',
       viewCaseStudy: 'View Case Study',
       liveDemo: 'Live Demo',
+      watchIntro: 'Watch Intro',
     },
     aboutSection: {
       eyebrow: '01. About Me',
       competencies: 'Core Competencies',
       competenciesHint: 'Select a skill to see implementation focus',
+      videoTitle: 'Intro Showreel',
+      videoSubtitle: 'Profile, services & live projects (00:31)',
     },
     servicesSection: {
       eyebrow: '02. Services',
@@ -680,6 +698,9 @@ const CONTENT_BY_LANG: Record<'id' | 'en', LocalizedContent> = {
       backToTopTitle: 'Back to Top',
       socialSidebarAria: 'Social Media Sidebar',
       copyright: '© 2025 Firman Pratama. All rights reserved.',
+      videoModalTitle: 'Introduction Video — Firman Pratama',
+      downloadVideo: 'Download MP4',
+      closeVideoAria: 'Close intro video',
     },
   },
 };

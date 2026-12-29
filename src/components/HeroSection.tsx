@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Moon, Sun } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Moon, Play, Sun } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { getPortfolioContent, SITE_IDENTITY } from '../data/portfolioData';
 import { useLanguage } from '../context/LanguageContext';
@@ -10,6 +10,7 @@ interface HeroSectionProps {
   isDark: boolean;
   onToggleTheme: () => void;
   onOpenProject: (id: number) => void;
+  onOpenIntroVideo?: () => void;
   introRevealed?: boolean;
 }
 
@@ -17,6 +18,7 @@ export function HeroSection({
   isDark,
   onToggleTheme,
   onOpenProject,
+  onOpenIntroVideo,
   introRevealed = true,
 }: HeroSectionProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -127,6 +129,17 @@ export function HeroSection({
                   {content.hero.hireMe}
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
+
+                {onOpenIntroVideo && (
+                  <button
+                    type="button"
+                    onClick={onOpenIntroVideo}
+                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/70 text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <Play className="w-3.5 h-3.5 text-[var(--accent-primary)] fill-current" aria-hidden="true" />
+                    <span>{content.hero.watchIntro}</span>
+                  </button>
+                )}
               </div>
 
               {/* Quick direct social links row */}
